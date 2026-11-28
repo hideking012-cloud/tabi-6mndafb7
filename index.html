@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>自分を考える旅</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 静かで重厚。夜の書斎で星図をひらく感覚
+   IDEA: 天球儀・星図。8つのテーマを星座のように円環に配置
+   PICTURE: 金線の聖なる幾何学の円に8つの星、中心に「旅」。各星がテーマへの入口
+   COLOUR and TYPE: 深い夜紺の地、金、羊皮紙。Shippori Mincho＋Noto Sans JP（動画と同じトーン）
+   LAYOUT: 上に星図と導入、下に8枚の羊皮紙カード（動画・レポート・Gemini原文） */
+:root{color-scheme:dark;--bg:#0d0a1c;--bg2:#171230;--ink:#eadfc8;--mute:#b9aec9;--gold:#c9a44c;--gold2:#e9cf8a;--paper:#f3ead6;--paperInk:#2a2140}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Noto Sans JP",system-ui,sans-serif;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+ radial-gradient(1200px 700px at 75% 10%,#2a1f55 0,transparent 60%),
+ radial-gradient(900px 600px at 10% 90%,#1d1640 0,transparent 60%),var(--bg)}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px);max-width:1240px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,56px);align-items:center;padding-top:clamp(36px,6vw,80px)}
+.kicker{color:var(--gold);font:600 14px/1 "Shippori Mincho",serif;letter-spacing:.2em;margin:0 0 18px}
+h1{font:800 clamp(40px,6.4vw,72px)/1.05 "Shippori Mincho",serif;margin:0 0 18px;color:var(--gold2);text-wrap:balance;text-shadow:0 0 30px rgba(233,207,138,.25)}
+.lead{color:var(--ink);font-size:17px;max-width:34em;margin:0 0 26px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 20px;border-radius:999px;text-decoration:none;font-weight:700;border:1px solid var(--gold);transition:background .2s,color .2s}
+.btn.solid{background:var(--gold);color:#1a1230}
+.btn.solid:hover{background:var(--gold2)}
+.btn.line{color:var(--gold2)}
+.btn.line:hover{background:rgba(201,164,76,.14)}
+.btn:focus-visible,.star:focus-visible{outline:3px solid var(--gold2);outline-offset:3px}
+.row{display:flex;flex-wrap:wrap;gap:12px}
+.meta{color:var(--mute);font-size:13px;margin-top:14px}
+.fig{position:relative;aspect-ratio:1/1;max-width:560px;width:100%;justify-self:center}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.star{cursor:pointer}
+.star circle.halo{transition:r .25s,opacity .25s}
+.star:hover circle.halo,.star:focus circle.halo{opacity:.55}
+.star text{font-family:"Shippori Mincho",serif;fill:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.spin{animation:spin 160s linear infinite;transform-origin:50% 50%;transform-box:fill-box}@keyframes spin{to{transform:rotate(360deg)}}}
+h2{font:700 clamp(28px,3.4vw,38px)/1.15 "Shippori Mincho",serif;color:var(--gold2);margin:0 0 8px;text-align:center}
+.sub{color:var(--mute);text-align:center;margin:0 auto 34px;max-width:40em}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:20px}
+.card{background:var(--paper);color:var(--paperInk);border-radius:6px;padding:22px 22px 20px;border:1px solid var(--gold);box-shadow:0 0 0 4px rgba(201,164,76,.12),0 18px 40px rgba(0,0,0,.35);display:flex;flex-direction:column;gap:10px;scroll-margin-top:24px}
+.card .no{display:flex;align-items:center;gap:10px;font:700 14px/1 "Shippori Mincho",serif;color:#8a6a1e}
+.card .no b{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;color:#fff;font-size:16px}
+.card h3{font:800 23px/1.25 "Shippori Mincho",serif;margin:2px 0 0}
+.card .tag{font:500 15px/1.5 "Shippori Mincho",serif;color:#5b4d78;margin:0}
+.keys{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px;padding:0;list-style:none}
+.keys li{font-size:13px;border:1px solid #d7c7a0;background:#fbf6ea;border-radius:999px;padding:3px 10px}
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto;padding-top:8px}
+.acts a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;border-radius:4px;text-decoration:none;font-weight:700;font-size:14px}
+.acts .v{background:#231a45;color:var(--gold2)}
+.acts .v:hover{background:#33276a}
+.acts .r{border:1px solid #231a45;color:#231a45}
+.acts .r:hover{background:#ede1c5}
+.acts .g{grid-column:1/-1;min-height:36px;font-weight:500;font-size:13px;color:#6a5a2a;text-decoration:underline;text-underline-offset:3px}
+.dur{font-size:12px;opacity:.75;font-weight:500}
+.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:8px}
+.how div{border-top:1px solid rgba(201,164,76,.45);padding-top:14px}
+.how b{display:block;font:700 17px/1.4 "Shippori Mincho",serif;color:var(--gold2);margin-bottom:4px}
+.how p{margin:0;color:var(--mute);font-size:15px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:40px 16px 60px;border-top:1px solid rgba(201,164,76,.2);max-width:1240px;margin:0 auto}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.fig{max-width:440px;order:2}.copy{order:1}}
+</style>
+</head>
+<body>
+<header class="band hero">
+  <div class="copy">
+    <p class="kicker">NotebookLM × Gemini × Claude</p>
+    <h1>自分を考える旅</h1>
+    <p class="lead">ノートブック「自分を考える旅」の143のソースを、Geminiが8つのテーマに整理して深掘りしました。テーマごとに、字幕とナレーション付きの約7分の動画と、図解入りのレポートを用意しています。</p>
+    <div class="row">
+      <a class="btn solid" href="jibun_tabi_animation.html">▶ 全体ガイド動画を見る</a>
+      <a class="btn line" href="#themes">8つのテーマへ</a>
+    </div>
+    <p class="meta">全体ガイド 5分55秒 ／ 各テーマ 約7分 ／ 星をクリックすると各テーマへ移動します</p>
+  </div>
+  <div class="fig" aria-label="8つのテーマの星図"><svg id="chart" viewBox="0 0 600 600" role="img"></svg></div>
+</header>
+
+<section class="band" id="themes">
+  <h2>8つのテーマ</h2>
+  <p class="sub">どこからでも読めます。迷ったら、土台になるテーマ1の目的論から始めて、テーマ3の自己受容へ進むのがおすすめです。</p>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section class="band">
+  <h2>見かた</h2>
+  <div class="how">
+    <div><b>動画</b><p>画面をクリックすると再生が始まります。全画面ボタンかFキーで全画面になり、上のチップで章へ飛べます。</p></div>
+    <div><b>レポート</b><p>定義、仕組み、具体例、実践のステップ、落とし穴、ソース間の違いまで、表と図解でまとめています。</p></div>
+    
+  </div>
+</section>
+
+<footer>出典：NotebookLM「自分を考える旅」のソースをGeminiが整理した深掘りレポート。動画とレポートはClaudeが要点を要約して作成し、引用は最小限にしています。個人の学習用です。</footer>
+
+<script>
+{
+const T=[
+ {no:1,L:'目的論',f:'jibun_t01_mokuteki',t:'目的論と主体性',s:'過去ではなく、目的から生き直す',d:'7:18',k:['原因論と目的論','ライフスタイル','劣等感','人生の嘘'],c:'#4b5bd6'},
+ {no:2,L:'課題の分離',f:'jibun_t02_kadai',t:'課題の分離と横の関係',s:'踏み込まない。けれど、見捨てない',d:'6:53',k:['分ける基準','介入と援助','縦と横','勇気づけ'],c:'#7b52c7'},
+ {no:3,L:'自己受容',f:'jibun_t03_jiko_juyou',t:'自己受容と不完全さ',s:'60点の自分を、そのまま受け入れる',d:'7:18',k:['自己受容','不完全主義','自己執着','他者信頼'],c:'#b8902a'},
+ {no:4,L:'今、ここ',f:'jibun_t04_imakoko',t:'「今、ここ」と習慣',s:'有限の時間を、本質に注ぐ',d:'6:50',k:['点の連続','時間の3分類','1日1%の複利','習慣ループ'],c:'#2a8f84'},
+ {no:5,L:'共同体感覚',f:'jibun_t05_kyodotai',t:'共同体感覚と貢献',s:'仲間と居場所、そして大きな世界へ',d:'7:02',k:['共同体感覚','他者貢献','居場所','大きな共同体'],c:'#3f8f5a'},
+ {no:6,L:'レジリエンス',f:'jibun_t06_resilience',t:'逆境に折れない心',s:'失敗も批判も、成長の糧に',d:'7:06',k:['一の矢と二の矢','反省と後悔','敗者復活戦','批判への対処'],c:'#9b3a52'},
+ {no:7,L:'成長',f:'jibun_t07_seicho',t:'成長する人の条件',s:'よい方向へ、生まれ変わり続ける',d:'7:03',k:['5つの条件','強みに集中','学びのサイクル','素直さ'],c:'#b8662a'},
+ {no:8,L:'共創',f:'jibun_t08_kyoso',t:'共創とリーダーシップ',s:'聴き、開き、任せ、共に創る',d:'6:54',k:['聴く力','心理的安全性','任せ方','DESC法'],c:'#2b7a99'}
+];
+const esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+document.getElementById('grid').innerHTML=T.map(x=>`
+ <article class="card" id="t${x.no}">
+  <div class="no"><b style="background:${x.c}">${x.no}</b>テーマ${x.no}</div>
+  <h3>${esc(x.t)}</h3>
+  <p class="tag">${esc(x.s)}</p>
+  <ul class="keys">${x.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
+  <div class="acts">
+   <a class="v" href="${x.f}_animation.html">▶ 動画 <span class="dur">${x.d}</span></a>
+   <a class="r" href="${x.f}_report.html">レポート</a>
+   
+  </div>
+ </article>`).join('');
+
+const svg=document.getElementById('chart'),C=300,R=188;
+let h=`<defs><radialGradient id="glow"><stop offset="0" stop-color="#e9cf8a" stop-opacity=".55"/><stop offset="1" stop-color="#e9cf8a" stop-opacity="0"/></radialGradient></defs>`;
+h+=`<g class="spin" fill="none" stroke="#c9a44c" stroke-opacity=".35">
+ <circle cx="${C}" cy="${C}" r="250" stroke-dasharray="2 7"/>
+ <circle cx="${C}" cy="${C}" r="${R}"/>
+ <circle cx="${C}" cy="${C}" r="120" stroke-opacity=".25"/>
+ ${[0,1].map(j=>`<polygon points="${[0,1,2,3].map(i=>{const a=(i*90+j*45-90)*Math.PI/180;return `${C+R*Math.cos(a)},${C+R*Math.sin(a)}`}).join(' ')}" stroke-opacity=".28"/>`).join('')}
+</g>`;
+for(let i=0;i<20;i++){const a=i*137.5*Math.PI/180,r=60+((i*53)%230);h+=`<circle cx="${C+r*Math.cos(a)}" cy="${C+r*Math.sin(a)}" r="${(i%3)*.5+.6}" fill="#eadfc8" opacity=".6"/>`}
+h+=`<circle cx="${C}" cy="${C}" r="92" fill="url(#glow)"/>
+<circle cx="${C}" cy="${C}" r="64" fill="#1a1433" stroke="#c9a44c" stroke-width="1.5"/>
+<text x="${C}" y="${C-6}" text-anchor="middle" font-family="Shippori Mincho,serif" font-size="22" font-weight="800" fill="#e9cf8a">自分を</text>
+<text x="${C}" y="${C+22}" text-anchor="middle" font-family="Shippori Mincho,serif" font-size="22" font-weight="800" fill="#e9cf8a">考える旅</text>`;
+T.forEach((x,i)=>{
+ const a=(i*45-90)*Math.PI/180,px=C+R*Math.cos(a),py=C+R*Math.sin(a);
+ const lx=C+(R+40)*Math.cos(a),ly=C+(R+40)*Math.sin(a);
+ const anc=Math.abs(Math.cos(a))<.2?'middle':(Math.cos(a)>0?'start':'end');
+ const lab=x.L;
+ h+=`<g class="star" tabindex="0" role="link" aria-label="テーマ${x.no} ${esc(x.t)}" data-n="${x.no}">
+  <line x1="${C+64*Math.cos(a)}" y1="${C+64*Math.sin(a)}" x2="${px}" y2="${py}" stroke="#c9a44c" stroke-opacity=".25"/>
+  <circle class="halo" cx="${px}" cy="${py}" r="30" fill="${x.c}" opacity=".25"/>
+  <circle cx="${px}" cy="${py}" r="20" fill="${x.c}" stroke="#e9cf8a" stroke-width="1.5"/>
+  <text x="${px}" y="${py+6}" text-anchor="middle" font-size="18" font-weight="800" fill="#fff">${x.no}</text>
+  <text x="${lx}" y="${ly+5}" text-anchor="${anc}" font-size="15" font-weight="700">${esc(lab)}</text>
+ </g>`;
+});
+svg.innerHTML=h;
+const go=n=>{const el=document.getElementById('t'+n);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+svg.querySelectorAll('.star').forEach(g=>{
+ g.addEventListener('click',()=>go(g.dataset.n));
+ g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(g.dataset.n)}});
+});
+}
+</script>
+</body>
+</html>
