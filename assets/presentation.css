@@ -1,0 +1,38 @@
+html:has(body.psy-viewer){color-scheme:dark;background:#071713;color:#e6f3db;font:16px/1.5 system-ui,sans-serif}
+body.psy-viewer *,body.psy-presentation *{box-sizing:border-box}
+html:has(body.psy-viewer),body.psy-viewer,html:has(body.psy-presentation){height:100%;margin:0;overflow:hidden}
+body.psy-viewer{display:grid;grid-template-rows:auto minmax(0,1fr);height:100dvh;background:#071713}
+.view-bar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 14px;background:#112d29;border-bottom:1px solid #62887a}
+.view-bar h1{font-size:clamp(13px,2.2vw,20px);line-height:1.25;text-align:center;margin:0;color:#e9dbab}
+.view-bar a,.view-bar button{color:#e6f3db;border:1px solid #8bb7a0;background:#183e35;text-decoration:none;font:700 14px system-ui;min-height:44px;padding:10px 14px;display:grid;place-items:center;white-space:nowrap;cursor:pointer}
+.view-bar a:focus-visible,.view-bar button:focus-visible,.view-start:focus-visible{outline:3px solid #f4da97;outline-offset:2px}
+.view-stage{position:relative;min-height:0;overflow:hidden;background:#050d0b;display:grid;place-items:center}
+.view-stage iframe{width:100%;height:100%;border:0;background:#071713}
+.view-stage video{width:100%;height:100%;object-fit:contain;max-height:100%;max-width:100%}
+.view-start{position:absolute;z-index:2;left:50%;top:50%;transform:translate(-50%,-50%);font:800 clamp(19px,4vw,32px)/1.3 system-ui;padding:22px 32px;background:#e1cb92;color:#102d25;border:2px solid #fff2b8;box-shadow:0 10px 45px #0008;cursor:pointer}
+.view-start[hidden]{display:none!important}
+@media(max-width:520px){.view-bar{gap:5px;padding:5px 6px}.view-bar a,.view-bar button{font-size:12px;padding:8px}.view-start{padding:18px 22px;max-width:92vw;white-space:normal;min-width:220px}}
+/* Long presentations use original chapter functions and caption text, but maximize the canvas within the wrapper. */
+body.psy-presentation{height:100dvh!important;overflow:hidden!important;margin:0!important;background:#071713!important}
+body.psy-presentation>.psy-related,body.psy-presentation>.atlas-return,body.psy-presentation .hs-text,body.psy-presentation .hs-fs{display:none!important}
+body.psy-presentation>.hs-player{position:relative!important;display:grid!important;grid-template-rows:minmax(0,1fr) auto auto auto;gap:6px;max-width:none!important;width:100%!important;height:100dvh!important;margin:0!important;padding:6px 10px!important;min-height:0;box-sizing:border-box}
+body.psy-presentation .hs-stage{display:grid;place-items:center;min-height:0;width:100%;margin:0;border-radius:0}
+body.psy-presentation .hs-stage canvas{width:100%!important;height:100%!important;max-height:100%!important;max-width:100%!important;object-fit:contain;aspect-ratio:auto!important}
+body.psy-presentation .hs-cap{margin:0!important;min-height:0!important;max-height:min(20vh,8em);overflow:auto;font-size:clamp(13px,1.5vw,20px);padding:7px 12px!important;line-height:1.45}
+body.psy-presentation .hs-bar{margin:0!important;gap:8px;min-width:0}
+body.psy-presentation .hs-time{min-width:76px}
+body.psy-presentation .hs-chips{margin:0!important;flex-wrap:nowrap!important;overflow-x:auto;min-width:0;max-width:100%;padding:2px!important}
+body.psy-presentation .hs-chips li{flex:none}
+body.psy-presentation .hs-chip{min-height:38px;font-size:14px;white-space:nowrap}
+body.psy-presentation .hs-voice-credit{font-size:10px}
+@media(max-width:520px){body.psy-presentation>.hs-player{padding:3px!important;gap:4px}body.psy-presentation .hs-cap{max-height:28vh;font-size:14px}body.psy-presentation .hs-bar{gap:5px}body.psy-presentation .hs-voice-credit{display:none}body.psy-presentation .hs-time{font-size:11px;min-width:64px}}
+/* Explicit containing blocks avoid intrinsic video/canvas dimensions pushing the bottom of the frame off screen. */
+.view-stage>video,.view-stage>iframe{position:absolute;inset:0;width:100%!important;height:100%!important}
+body.psy-presentation .hs-stage{position:relative;overflow:hidden}
+body.psy-presentation .hs-stage canvas{position:absolute;inset:0;width:100%!important;height:100%!important;object-fit:contain!important}
+/* Preserve the complete safety note without letting it push transport controls out of the viewport. */
+body.psy-presentation{display:grid!important;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+body.psy-presentation>.hs-player{height:100%!important;min-height:0!important}
+.psy-present-safety{padding:0 10px;min-height:0;max-height:25vh;overflow:auto;color:#e6e7c9;background:#142f29;font-size:12px}
+.psy-present-safety summary{cursor:pointer;font-weight:700;min-height:27px;display:list-item;line-height:1.4;padding:6px}
+.psy-present-safety>.psy-safety{margin:0!important;max-width:none!important;padding:6px 10px!important;line-height:1.45;font-size:13px}

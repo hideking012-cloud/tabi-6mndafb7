@@ -51,6 +51,7 @@
   .hs-text summary{color:#c9a44c}
 </style>
 <link rel="stylesheet" href="mandala-ui.css?v=20261230-atlas">
+<link rel="stylesheet" href="assets/presentation.css?v=20261231">
 </head>
 <body class="mandala-player"><div class="psy-related" style="max-width:1100px;margin:12px auto;padding:8px 16px"><a href="lesson.html?theme=8#short">短編動画</a> ／ <a href="jibun_t08_kyoso_animation.html">説明スライド（長編）</a> ／ <a href="jibun_t08_kyoso_report.html">詳細レポート</a> ／ <a href="index.html#themes">テーマ一覧へ</a></div><aside class="psy-safety" role="note" style="max-width:1100px;margin:12px auto;padding:12px 16px;background:#143632;color:#f2ecd6;border:1px solid #8cb79e;border-radius:5px;line-height:1.75;font-size:15px"><b>学習上の注意</b><br>心理学の一つの見方を学ぶための教育資料です。過去の経験・環境・健康状態の影響を否定するものではなく、苦しさをあなたの選択や責任とするものでもありません。合わなければ途中でやめて構いません。診断・治療・医療の代替ではありません。つらさが強いときは信頼できる人や専門家に相談してください。 <a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" style="color:#a3e3c6">厚生労働省・相談先一覧</a></aside>
 <nav class="atlas-return" aria-label="心の図譜"><a href="index.html#themes">図譜へ戻る</a><span>PSYCHE / MOTION ROOM</span></nav>
@@ -87,13 +88,23 @@
       <li>ソースによる違いもあります。責任に基づく上下関係を明確にするか、誰とでも対等な横の関係を築くか。感情を抑えて役割の仮面に徹するか、プライベートも含めて部下を気にかけるか。マネジメントとリーダーシップを別物として切り替えるか、1人が両方を併せ持つか。論理と構造で伝えるか、まず感情に共感するか。状況に応じて使い分ける視点として受け止めます。</li>
       <li>まとめです。伝えるより、まず聴いて理解する。弱みを開いて安心をつくる。遠慮ではなく配慮して任せる。そして、違いを力に変えて、共に創る。以上、テーマ8、共創とリーダーシップの深掘りでした。これで自分を考える旅、全8テーマの深掘りがそろいました。</li>
     </ol>
-    <p class="hs-src">※音声はブラウザの読み上げ機能を使うため、端末によって声が異なります。音は再生ボタンか画面をタップした後から鳴ります。<br>出典：NotebookLM「自分を考える旅」のソースをGeminiで整理した深掘りレポート。※要点を要約したもので、引用は最小限にしています。※全画面はボタンかFキー、終了はEscキー。</p>
+    <p class="hs-src">※収録音声：VOICEVOX 玄野武宏。ブラウザーの自動再生制限により、再生ボタンが必要な場合があります。<br>出典：NotebookLM「自分を考える旅」のソースをGeminiで整理した深掘りレポート。※要点を要約したもので、引用は最小限にしています。※全画面はボタンかFキー、終了はEscキー。</p>
   </details>
 </section>
 
 <script>
 (() => {
   const root = document.getElementById('hs-jibun_t08_kyoso');
+  const present = new URLSearchParams(location.search).get('present') === '1';
+  if(present){
+    document.body.classList.add('psy-presentation');
+    const note=document.querySelector('body > .psy-safety');
+    if(note){const folded=document.createElement('details');folded.className='psy-present-safety';const summary=document.createElement('summary');summary.textContent='学習上の注意：診断・治療の代替ではありません';folded.append(summary);note.replaceWith(folded);folded.append(note);}
+  }
+  const startOverlay = document.createElement('button');
+  startOverlay.type='button';startOverlay.className='view-start';startOverlay.textContent='▶ 音声付きで再生';startOverlay.hidden=true;
+  if(present)root.append(startOverlay);
+  let firstAttempt=true;
   const cv = root.querySelector('canvas'), ctx = cv.getContext('2d');
   const W = 1280, H = 720;
   const FONT = '"Noto Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif';
@@ -931,6 +942,7 @@
     narration.play().catch(() => { if (audioEpoch === epoch) {
       speakingScene = -1; speaking = false; duck();
       if (credit) credit.textContent = '音声が出ない場合は再生を押してください';
+      if(present){pause();if(firstAttempt){T=0;scene=-1;frame(T)}startOverlay.hidden=false;startOverlay.focus({preventScroll:true});}
     } });
     if (credit) credit.textContent = 'VOICEVOX:玄野武宏';
   }
@@ -958,7 +970,7 @@
     if (cap.dataset.i !== String(i)) { cap.dataset.i = i; cap.textContent = CAP[i]; }
   }
   function enterScene(i) {
-    scene = i; pop(); speak(i); fan(i === MECH);
+    finalPlayed=0;scene = i; pop(); speak(i); fan(i === MECH);
   }
   function loop(now) {
     if (!playing) return;
@@ -968,11 +980,15 @@
       T = starts[i] + narration.currentTime - VOFF[i];
     } else { T += dt; }
     if (speakingScene >= 0 && (T - starts[i] >= VDUR[i] - .20 || narration.currentTime >= VOFF[i] + VDUR[i] - .20)) stopSpeech();
-    if (T >= total) { T = total - 0.001; playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); }
+    if(i===S.length-1&&T<total)finalPlayed+=dt;
+    if (T >= total) { T = total - 0.001; playing = false; stopSpeech(); stopBgm(); fan(false); setBtn();
+      if(present&&finalPlayed>.35&&window.parent!==window)window.parent.postMessage({type:'psyche:lesson-ended'},location.origin);
+      finalPlayed=0;
+    }
     const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
     frame(T); if (playing) requestAnimationFrame(loop);
   }
-  let holdT = 0;
+  let holdT = 0, finalPlayed = 0;
   function setBtn() { btn.textContent = playing ? '❚❚' : (T >= total - .01 ? '↻' : '▶'); btn.setAttribute('aria-label', playing ? '一時停止' : '再生'); }
   function play() {
     if (T >= total - .01) { T = 0; scene = -1; }
@@ -993,14 +1009,14 @@
     unlock(); const i = sceneAt(T);
     if (playing) { T = starts[i]; startBgm(); enterScene(i); } else frame(T);
   };
-  const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === MECH); frame(T); };
+  const seek = e => { finalPlayed=0;const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === MECH); frame(T); };
   track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
   track.addEventListener('pointerup', () => { track.onpointermove = null; if (playing) speak(sceneAt(T)); });
   track.addEventListener('pointercancel', () => { track.onpointermove = null; if (playing) speak(sceneAt(T)); });
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); if (playing) speak(scene); frame(T); e.preventDefault(); });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; finalPlayed=0;scene = sceneAt(T); stopSpeech(); if (playing) speak(scene); frame(T); e.preventDefault(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
   // 画面に入ったら無音で自動再生（ブラウザの制約で音は最初のタップ後から）
-  if (!reduce && 'IntersectionObserver' in window) {
+  if (!present && !reduce && 'IntersectionObserver' in window) {
     let started = false;
     new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !started) { started = true; play(); } }), {threshold: .5}).observe(cv);
   }
@@ -1029,7 +1045,14 @@
   });
   setSnd();
   const readyFonts = document.fonts ? document.fonts.ready : Promise.resolve();
-  readyFonts.then(() => frame(reduce ? starts[1] + 8 : 0));
+  readyFonts.then(() => frame(present ? T : (reduce ? starts[1] + 8 : 0)));
+  if(present){
+    const begin=()=>{startOverlay.hidden=true;if(firstAttempt){T=0;scene=-1;}unlock();play();};
+    startOverlay.onclick=begin;
+    narration.addEventListener('playing',()=>{firstAttempt=false;startOverlay.hidden=true});
+    narration.addEventListener('error',()=>{pause();startOverlay.hidden=false;startOverlay.textContent='音声を再読み込み';startOverlay.onclick=()=>location.reload()});
+    frame(0); begin();
+  }
   window.__hsHaien = {frame: x => { T = x; frame(x); }, total};   // プレビュー用
 })();
 </script>

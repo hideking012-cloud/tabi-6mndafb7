@@ -186,9 +186,9 @@ document.getElementById('grid').innerHTML=T.map(x=>`
   <p class="tag">${esc(x.s)}</p>
   <ul class="keys">${x.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
   <div class="acts">
-   <a class="v stage-entry" href="lesson.html?theme=${x.no}#short"><small>01 / 観る</small>▶ 短編動画</a>
-   <a class="r stage-entry" href="${x.f}_animation.html"><small>02 / 長編 ${x.d}</small>説明スライド</a>
-   <a class="r stage-entry" href="${x.f}_report.html"><small>03 / 深める</small>詳細レポート</a>
+   <a class="v stage-entry" href="view.html?theme=${x.no}&mode=short"><small>01 / 観る</small>▶ 短編動画</a>
+   <a class="r stage-entry" href="view.html?theme=${x.no}&mode=long"><small>02 / 長編 ${x.d}</small>説明スライド</a>
+   <a class="r stage-entry" href="view.html?theme=${x.no}&mode=report"><small>03 / 深める</small>詳細レポート</a>
    
   </div>
  </article>`).join('');
@@ -248,7 +248,7 @@ function showTheme(n){
  document.getElementById('detailPromise').textContent=lesson?.promise||item.s;
  const topic=lesson?.scenes?.map(x=>x.title)||item.k;
  document.getElementById('detailTopics').innerHTML=topic.map(x=>'<li>'+esc(x)+'</li>').join('');
- document.getElementById('detailLinks').innerHTML='<a href="lesson.html?theme='+item.no+'#short"><small>01 / 観る</small>短編動画</a><a href="'+item.f+'_animation.html"><small>02 / 聴く・見る</small>長編説明</a><a href="'+item.f+'_report.html"><small>03 / 深める</small>詳細レポート</a>';
+ document.getElementById('detailLinks').innerHTML='<a href="view.html?theme='+item.no+'&mode=short"><small>01 / 観る</small>短編動画</a><a href="view.html?theme='+item.no+'&mode=long"><small>02 / 聴く・見る</small>長編説明</a><a href="view.html?theme='+item.no+'&mode=report"><small>03 / 深める</small>詳細レポート</a>';
  svg.querySelectorAll('.star').forEach(o=>o.classList.toggle('selected',Number(o.dataset.n)===item.no));
  if(!dialog.open)dialog.showModal();
  document.getElementById('detailTitle').focus({preventScroll:true});
