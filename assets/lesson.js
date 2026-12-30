@@ -1,0 +1,22 @@
+(() => {
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+let p=new URLSearchParams(location.search), l=LESSONS.find(x=>x.no===Number(p.get('theme')))||LESSONS[0];
+document.title='心理の星｜'+l.title;$('path').textContent='PATH '+String(l.no).padStart(2,'0')+' / 八つの道';$('title').textContent=l.title;$('promise').textContent=l.promise;
+$('reportlink').href=l.file+'_report.html';$('readreport').href=l.file+'_report.html';$('legacy').href=l.file+'_animation.html';
+$('references').innerHTML=l.sources.map(s=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.label)+'</a></li>').join('');
+$('transcript').innerHTML=l.scenes.map((s,i)=>'<p><strong>'+String(i+1).padStart(2,'0')+' '+esc(s.title)+'</strong><br>'+esc(s.narration)+'</p>').join('');
+$('otherThemes').innerHTML=LESSONS.map(x=>'<a '+(x.no===l.no?'aria-current="page" ':'')+'href="lesson.html?theme='+x.no+'">'+String(x.no).padStart(2,'0')+' / '+esc(x.title)+'</a>').join('');
+if(l.video){$('shortmeta').textContent=l.videoSeconds+'秒／Full HD（1920×1080）／字幕・男性合成音声／BGMなし';$('player').innerHTML='<video id="shortVideo" controls playsinline preload="none" poster="'+esc(l.poster)+'"><source src="'+esc(l.video)+'" type="video/mp4"><track kind="captions" label="日本語" srclang="ja" src="'+esc(l.vtt)+'">この端末で動画を再生できない場合は下の字幕全文をご利用ください。</video>'}
+else{$('shortmeta').textContent='短編映像の調整中です。先に説明スライド・字幕台本から学習できます。';$('player').innerHTML='<div class="short-fallback"><p>短編の制作中<br>先に <a href="#slides">説明スライド</a> と字幕全文をご覧ください</p></div>'}
+let i=0;
+function drawFigure(s){const n=s.labels.length;const centers=Array.from({length:n},(_,k)=>[n===1?480:180+k*(600/(n-1)),216]);let text=(x,y,t,f=34)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" fill="#f2ebd2" font-size="'+f+'" font-family="sans-serif" font-weight="700">'+esc(t)+'</text>';let content='<svg viewBox="0 0 960 460" role="img" aria-label="'+esc(s.labels.join('、'))+'"><defs><radialGradient id="g"><stop stop-color="#39635a"/><stop offset="1" stop-color="#153331"/></radialGradient></defs><circle cx="480" cy="230" r="205" fill="none" stroke="#90c3a5" stroke-opacity=".22"/><circle cx="480" cy="230" r="190" fill="none" stroke="#d3b478" stroke-dasharray="2 8" opacity=".45"/><path d="M70 230h820M480 20v420" stroke="#538272" stroke-dasharray="3 8" opacity=".3"/>';
+centers.slice(1).forEach((c,k)=>content+='<path d="M'+(centers[k][0]+82)+' 216H'+(c[0]-82)+'" stroke="#e8c795" stroke-width="3" stroke-dasharray="9 6"/><path d="M'+(c[0]-96)+' 202l14 14-14 14" fill="none" stroke="#e8c795" stroke-width="3"/>');
+centers.forEach(([x,y],k)=>{const label=s.labels[k];let rows=label.length>10?[label.slice(0,Math.ceil(label.length/2)),label.slice(Math.ceil(label.length/2))]:[label];content+='<circle cx="'+x+'" cy="'+y+'" r="83" fill="url(#g)" stroke="#a9d7b8" stroke-width="2"/><circle cx="'+x+'" cy="'+y+'" r="95" fill="none" stroke="#b9ad80" stroke-opacity=".45"/>'+text(x,154,String(k+1).padStart(2,'0'),22)+rows.map((t,j)=>text(x,y+10+(j-(rows.length-1)/2)*30,t,label.length>10?24:27)).join('')});
+return content+'</svg>'}
+function render(){const s=l.scenes[i];$('slideNumber').textContent=(i+1)+' / '+l.scenes.length;$('slideTitle').textContent=s.title;$('slideNarr').textContent=s.narration;$('slideFigure').innerHTML=drawFigure(s);$('mobileFigure').innerHTML=s.labels.map((v,k)=>'<div><span>'+String(k+1).padStart(2,'0')+'</span>'+esc(v)+'</div>').join('');$('prev').disabled=i===0;$('next').disabled=i===l.scenes.length-1;$('dots').innerHTML=l.scenes.map((_,j)=>'<button type="button" data-index="'+j+'" aria-label="スライド '+(j+1)+'" '+(j===i?'class="active" aria-current="step"':'')+'>'+(j+1)+'</button>').join('');$('dots').querySelectorAll('button').forEach(b=>b.onclick=()=>go(+b.dataset.index))}
+function go(n){i=Math.max(0,Math.min(l.scenes.length-1,n));render()}
+$('prev').onclick=()=>go(i-1);$('next').onclick=()=>go(i+1);$('slideDeck').addEventListener('keydown',e=>{if(e.key==='ArrowLeft'){e.preventDefault();go(i-1)}else if(e.key==='ArrowRight'){e.preventDefault();go(i+1)}});
+let startX=0,startY=0;$('slideDeck').addEventListener('touchstart',e=>{startX=e.changedTouches[0].clientX;startY=e.changedTouches[0].clientY},{passive:true});$('slideDeck').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX,dy=e.changedTouches[0].clientY-startY;if(Math.abs(dx)>65&&Math.abs(dx)>Math.abs(dy)*1.5)go(i+(dx<0?1:-1))},{passive:true});
+render();
+})();
