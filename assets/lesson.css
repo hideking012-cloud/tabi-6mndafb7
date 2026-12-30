@@ -42,3 +42,5 @@ a{color:var(--jade);text-decoration-color:#6e9d89;text-underline-offset:4px}butt
  .slide-controls #dots button{min-width:48px;min-height:52px}
  .theme-navigation{grid-template-columns:repeat(4,1fr)}
 }
+/* Preserve archived short-summary deck for direct legacy access only. */
+.short-slides-archive:not(:target){display:none}

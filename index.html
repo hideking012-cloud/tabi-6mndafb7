@@ -67,7 +67,7 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:40px 16px 60px
 @media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}.fig{max-width:440px;order:2}.copy{order:1}}
  .mandala-home .acts{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.mandala-home .acts .stage-entry{display:flex;flex-direction:column;justify-content:center;align-items:center;padding:7px 2px;text-align:center;min-height:58px;line-height:1.35;font-size:clamp(11px,2.95vw,14px)}.stage-entry small{font-size:10px;opacity:.9}.route-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}.route-grid a{display:grid;align-content:center;min-height:64px;padding:10px;text-align:center;color:#f0ead4;background:#163633;border:1px solid #9cbe9f;text-decoration:none;font-size:14px;font-weight:700}.route-grid a small{font-weight:400;color:#bde6d2;font-size:12px}@media(max-width:650px){.route-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
-<link rel="stylesheet" href="mandala-ui.css?v=20261230-monitor">
+<link rel="stylesheet" href="mandala-ui.css?v=20261230-atlas">
 </head>
 <body class="mandala-home">
 <nav class="mast-atlas" aria-label="心理学の入口"><div class="atlas-logo"><span class="seal" aria-hidden="true">心</span><span>心理の星<small>PSYCHE / MIND ATLAS</small></span></div><a href="https://hideki-multiverse.hideking012.chatgpt.site/" class="universe-return" style="color:#d7f1df;min-height:44px;display:flex;align-items:center;padding:7px 12px;border:1px solid #93bfa6;text-decoration:none">← 宇宙へ戻る</a></nav>
@@ -75,12 +75,11 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:40px 16px 60px
   <div class="copy">
     <p class="kicker">PSYCHE / 八つの道 · MIND ATLAS</p>
     <h1>心理の星<br><span style="font-size:.55em">自分を考える旅</span></h1>
-    <p class="lead">自分と人を理解する八つのテーマ。短編動画で入り、説明スライドで整理し、詳細レポートで深める三段階の学びです。心理学の考え方を学ぶもので、診断・治療の代替ではありません。</p>
+    <p class="lead">自分と人を理解する八つのテーマ。短編動画で概要をつかみ、長編の説明スライドで理解し、詳細レポートで深める三段階の学びです。心理学の考え方を学ぶもので、診断・治療の代替ではありません。</p>
     <div class="row">
-      <a class="btn solid" href="jibun_tabi_animation.html">▶ 全体ガイド動画を見る</a>
-      <a class="btn line" href="#themes">8つのテーマへ</a>
+      <a class="btn solid" href="#themes">8つのテーマへ</a>
     </div>
-    <p class="meta">短編 → 説明スライド（手動）→ 詳細レポート</p><div class="atlas-controls"><button type="button" id="atlasMotion" aria-pressed="false">図譜の動きを停止</button><span class="map-instruction">八つの印を選んで学ぶ</span></div>
+    <p class="meta">短編動画 → 説明スライド（長編・音声付き） → 詳細レポート</p><div class="atlas-controls"><button type="button" id="atlasMotion" aria-pressed="false">図譜の動きを停止</button><span class="map-instruction">八つの印を選んで学ぶ</span></div>
   </div>
   <div class="fig" aria-label="8つのテーマを巡る曼荼羅状の図譜"><svg id="chart" viewBox="0 0 600 600" role="img"></svg></div>
 </header>
@@ -94,13 +93,13 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:40px 16px 60px
 <section class="band">
   <p class="atlas-overline">READING ROOM / 学び方</p><h2>見かた</h2>
   <div class="how">
-    <div><b>01 短編動画でつかむ</b><p>短い映像と字幕で一つの考え方に触れます。</p></div><div><b>02 説明スライドで整理する</b><p>手動の前後送りと番号ボタンで、6枚の図解を自分のペースで読みます。</p></div>
+    <div><b>01 短編動画でつかむ</b><p>短い映像と字幕で一つの考え方に触れます。</p></div><div><b>02 説明スライドで整理する</b><p>各テーマ約7分の音声付き図解講義で、仕組みや具体例を深く理解します。</p></div>
     <div><b>03 詳細レポートで深める</b><p>定義、仕組み、具体例、実践のステップ、落とし穴、ソース間の違いまで、表と図解でまとめています。</p></div>
     
   </div>
 </section>
 
-<footer>既存レポートはNotebookLMのソースをGemini・Claudeが整理した資料です。新規短編とスライドはChatGPTが作成し、Claude・Geminiの独立・相互レビューを反映。一次資料の照合範囲は各教材に明記しています。心理教育用の学習資料です。</footer>
+<footer>既存レポートはNotebookLMのソースをGemini・Claudeが整理した資料です。新規短編はChatGPTが作成し、Claude・Geminiの独立・相互レビューを反映。一次資料の照合範囲は各教材に明記しています。心理教育用の学習資料です。</footer>
 
 <script>
 {
@@ -123,7 +122,7 @@ document.getElementById('grid').innerHTML=T.map(x=>`
   <ul class="keys">${x.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
   <div class="acts">
    <a class="v stage-entry" href="lesson.html?theme=${x.no}#short"><small>01 / 観る</small>▶ 短編動画</a>
-   <a class="r stage-entry" href="lesson.html?theme=${x.no}#slides"><small>02 / 整理する</small>説明スライド</a>
+   <a class="r stage-entry" href="${x.f}_animation.html"><small>02 / 長編 ${x.d}</small>説明スライド</a>
    <a class="r stage-entry" href="${x.f}_report.html"><small>03 / 深める</small>詳細レポート</a>
    
   </div>
