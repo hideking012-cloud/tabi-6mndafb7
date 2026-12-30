@@ -16,3 +16,29 @@ a{color:var(--jade);text-decoration-color:#6e9d89;text-underline-offset:4px}butt
 
 .mobile-figure{display:none}.mobile-figure div{padding:13px 16px;border:1px solid #91c9ad;border-radius:4px;color:#f2ebd2;background:#193d38;font-size:16px;font-weight:700}.mobile-figure div span{display:inline-block;color:var(--jade);font:700 14px ui-monospace,monospace;padding-right:12px}.mobile-figure div+div::before{content:"↕";display:block;margin-top:-22px;margin-bottom:6px;text-align:center;color:var(--gold)}
 @media(max-width:560px){.slide-figure{display:none}.mobile-figure{display:grid;gap:15px;padding:15px}}
+
+/* Large screen teaching station: flexible width, viewport-aware media,
+   side-by-side diagram and explanation, with controls visible in one view. */
+@media screen and (min-width:1024px){
+ body.lesson{font-size:19px}
+ .lesson-wrap{width:min(94%,1600px)}
+ .lesson-header{max-width:1240px;padding-top:24px}
+ .lesson-header .lesson-note{font-size:16px}
+ .lesson-mast{font-size:15px}
+ .stages{gap:14px}
+ .stages a{font-size:21px;min-height:68px}
+ .stages span{font-size:13px}
+ .lesson-panel{padding:clamp(20px,2.2vw,36px)}
+ .lesson-panel h2{font-size:36px}
+ .video-wrap{max-width:min(100%,1480px,calc((100svh - 180px)*16/9));margin-inline:auto}
+ .lesson .action{font-size:19px}
+ .slide-deck{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);align-items:center;min-height:clamp(290px,42vh,500px)}
+ .slide-figure{aspect-ratio:2/1;padding:14px}
+ .slide-text{padding:30px;border-top:0;border-left:1px solid #93b39f44}
+ .slide-text h3{font-size:clamp(25px,2vw,34px)}
+ .slide-text #slideNumber{font-size:15px}
+ .slide-text p{font-size:clamp(19px,1.35vw,24px)}
+ .slide-controls button{font-size:17px;min-height:52px;padding:10px 18px}
+ .slide-controls #dots button{min-width:48px;min-height:52px}
+ .theme-navigation{grid-template-columns:repeat(4,1fr)}
+}

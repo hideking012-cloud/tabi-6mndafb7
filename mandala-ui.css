@@ -134,3 +134,42 @@ body.mandala-home::before{background:
 .mandala-player .hs-player:fullscreen,.mandala-player .hs-player:-webkit-full-screen,.mandala-player .hs-player.hs-pfs{background:#08191a}
 @media(max-width:620px){.mandala-player .hs-bar{flex-wrap:wrap;gap:7px}.mandala-player .hs-voice{flex:1;max-width:calc(100% - 160px);min-width:80px}.mandala-player .hs-track{flex:1 1 calc(100% - 95px)}.mandala-player .hs-time{flex:0 0 83px}.mandala-player .hs-player{padding:0 12px}.mandala-player .hs-cap{font-size:15px}}
 @media print{.mandala-report .atlas-return{display:none}.mandala-report{background:#fff}.mandala-report section{box-shadow:none}}
+
+/* Large monitor layout: retain reading rhythm, enlarge charts and controls. */
+@media screen and (min-width:1024px){
+ .mandala-home .mast-atlas,.mandala-home .band,.mandala-home footer{max-width:1760px;padding-inline:clamp(32px,4vw,72px)}
+ .mandala-home .hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);padding-block:30px 24px;gap:48px}
+ .mandala-home .fig{max-width:min(710px,calc(100svh - 210px))}
+ .mandala-home .lead{max-width:39em;font-size:19px;line-height:1.8}
+ .mandala-home .kicker,.atlas-controls button,.atlas-controls .map-instruction{font-size:15px}
+ .mandala-home .btn{font-size:16px;min-height:52px}
+ .mandala-home .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+ .mandala-home .card .tag{font-size:17px}
+ .mandala-home .acts .stage-entry{font-size:15px;min-height:62px}
+ .mandala-home .stage-entry small{font-size:12px}
+ .route-grid a{font-size:16px;min-height:74px}
+ .route-grid a small{font-size:14px}
+ .mandala-report{font-size:18px;line-height:1.85}
+ .mandala-report .wrap{max-width:1480px;padding-inline:36px}
+ .mandala-report header h1{font-size:42px}
+ .mandala-report .psy-related,.mandala-report .psy-safety{max-width:1408px!important;font-size:17px!important}
+ .mandala-report nav.toc ol{columns:3;font-size:17px;column-gap:40px}
+ .mandala-report section{padding:30px 40px}
+ .mandala-report h2{font-size:28px}
+ .mandala-report h3{font-size:21px}
+ .mandala-report table{font-size:17px}
+ .mandala-report th,.mandala-report td{padding:12px 15px}
+ .mandala-report figure{max-width:1160px;margin-inline:auto;padding:20px}
+ .mandala-report figcaption,.mandala-report .note{font-size:16px}
+ .mandala-report .key b{font-size:20px}
+ .mandala-report .keys{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+ .mandala-player .atlas-return{max-width:1700px}
+ .mandala-player .hs-player:not(:fullscreen):not(.hs-pfs){width:min(94vw,calc((100svh - 230px) * 16 / 9));max-width:1580px;min-width:min(90vw,780px);padding:0 20px}
+ .mandala-player .hs-cap{font-size:18px}
+ .mandala-player .hs-btn,.mandala-player .hs-snd,.mandala-player .hs-fs{min-width:48px;min-height:48px}
+ .mandala-player .hs-voice{font-size:14px;max-width:190px}
+ .mandala-player .hs-chip,.mandala-player .hs-time{font-size:15px}
+}
+@media screen and (min-width:1550px){
+ .mandala-home .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
