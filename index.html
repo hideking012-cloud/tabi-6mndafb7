@@ -75,31 +75,22 @@ footer{color:var(--mute);font-size:13px;text-align:center;padding:40px 16px 60px
   <div class="copy">
     <p class="kicker">PSYCHE / 八つの道 · MIND ATLAS</p>
     <h1>心理の星<br><span style="font-size:.55em">自分を考える旅</span></h1>
-    <p class="lead">自分と人を理解する八つのテーマ。短編動画で概要をつかみ、長編の説明スライドで理解し、詳細レポートで深める三段階の学びです。心理学の考え方を学ぶもので、診断・治療の代替ではありません。</p>
+    
     <div class="row">
       <a class="btn solid" href="#themes">8つのテーマへ</a>
     </div>
-    <p class="meta">短編動画 → 説明スライド（長編・音声付き） → 詳細レポート</p><div class="atlas-controls"><button type="button" id="atlasMotion" aria-pressed="false">図譜の動きを停止</button><span class="map-instruction">八つの印を選んで学ぶ</span></div>
+    <div class="atlas-controls"><button type="button" id="atlasMotion" aria-pressed="false">図譜の動きを停止</button></div>
   </div>
   <div class="fig" aria-label="8つのテーマを巡る曼荼羅状の図譜"><svg id="chart" viewBox="0 0 600 600" role="img"></svg></div>
 </header>
 
 <section class="band" id="themes">
   <p class="atlas-overline">THE EIGHT PATHS / 八つの学び</p><h2>8つのテーマ</h2>
-  <p class="sub">どこからでも読めます。迷ったら、テーマ3の自己受容から始め、テーマ1の目的論、テーマ4の習慣へ進めます。</p>
+  
   <div class="route-grid" aria-label="目的から選ぶ"><a href="#t3">はじめての方<br><small>自己受容 → 目的論</small></a><a href="#t2">人間関係が気になる<br><small>課題の分離 → 共同体</small></a><a href="#t6">立て直したい<br><small>レジリエンス → 習慣</small></a><a href="#t7">仕事に活かしたい<br><small>成長 → 共創</small></a></div><div class="grid" id="grid"></div>
 </section>
 
-<section class="band">
-  <p class="atlas-overline">READING ROOM / 学び方</p><h2>見かた</h2>
-  <div class="how">
-    <div><b>01 短編動画でつかむ</b><p>短い映像と字幕で一つの考え方に触れます。</p></div><div><b>02 説明スライドで整理する</b><p>各テーマ約7分の音声付き図解講義で、仕組みや具体例を深く理解します。</p></div>
-    <div><b>03 詳細レポートで深める</b><p>定義、仕組み、具体例、実践のステップ、落とし穴、ソース間の違いまで、表と図解でまとめています。</p></div>
-    
-  </div>
-</section>
-
-<footer>既存レポートはNotebookLMのソースをGemini・Claudeが整理した資料です。新規短編はChatGPTが作成し、Claude・Geminiの独立・相互レビューを反映。一次資料の照合範囲は各教材に明記しています。心理教育用の学習資料です。</footer>
+<footer>既存レポートはNotebookLMのソースをGemini・Claudeが整理した資料です。新規短編はChatGPTが作成し、Claude・Geminiの独立・相互レビューを反映。一次資料の照合範囲は各教材に明記しています。心理教育用の学習資料です。診断・治療の代替ではありません。</footer>
 
 <script>
 {
