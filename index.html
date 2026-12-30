@@ -84,16 +84,9 @@ html:has(#psycheGate[open]){overflow:hidden}
 @keyframes psyGateSpin{to{transform:rotate(360deg)}}@keyframes psyGateSpinBack{to{transform:rotate(-360deg)}}
 #psycheGate .psy-gate-title{margin:2px 0 0;font:800 clamp(42px,9vw,76px)/1.12 "Shippori Mincho","Yu Mincho",serif;letter-spacing:.07em;color:#f1e9c8;text-shadow:0 0 26px #bde5c73b}
 .psy-gate-label{font:700 clamp(11px,2.8vw,15px)/1.2 ui-monospace,monospace;color:#bce3cf;letter-spacing:.2em;margin:0 0 10px}
-.psy-gate-signal{display:flex;gap:10px;justify-content:center;align-items:center;color:#c1e4d1;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.16em}
-.psy-gate-signal i{display:block;width:7px;height:7px;border-radius:50%;background:#a2dfbe;box-shadow:0 0 10px #86e3ad}
 .psy-gate-progress{width:min(260px,67vw);height:3px;background:#264c43;overflow:hidden;margin:10px 0 6px;box-shadow:0 0 0 1px #91b99960}
 .psy-gate-progress i{display:block;background:linear-gradient(90deg,#9dcaaf,#ecd4a1);width:100%;height:100%;transform-origin:left;animation:psyGateLoad 1.8s linear both;box-shadow:0 0 14px #ade4c4}
 @keyframes psyGateLoad{from{transform:scaleX(.04)}to{transform:scaleX(1)}}
-.psy-gate-actions{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px}
-#psycheGate button{min-height:44px;border:1px solid #85b9a0;background:#122c28;color:#e6f1df;padding:8px 18px;font:700 13px/1.4 "Noto Sans JP",sans-serif;cursor:pointer;border-radius:0}
-#psycheGate button:first-child{background:#b6d8ba;color:#10231d;border-color:#e9dfb0}
-#psycheGate button:hover{border-color:#f0dfb6}
-#psycheGate button:focus-visible{outline:2px solid #f0dfb6;outline-offset:3px}
 @media(max-height:490px){.psy-gate-symbol{width:min(40vw,37vh,260px)}.psy-gate-main{gap:2px}#psycheGate .psy-gate-title{font-size:clamp(32px,6vw,50px)}.psy-gate-label{margin-bottom:3px}.psy-gate-progress{margin:4px}}
 @media(prefers-reduced-motion:reduce){#psycheGate{animation:none}.psy-gate-symbol .outer,.psy-gate-symbol .petals,.psy-gate-progress i{animation:none}}
 </style></head>
@@ -107,15 +100,15 @@ html:has(#psycheGate[open]){overflow:hidden}
 <g fill="none" stroke="#e4c690" stroke-width="1.3" stroke-opacity=".76"><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(0 250 250)"/><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(45 250 250)"/><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(90 250 250)"/><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(135 250 250)"/><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(180 250 250)"/><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(225 250 250)"/><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(270 250 250)"/><path d="M250 74 L250 132 M250 78 L245 87 L250 96 L255 87 Z" transform="rotate(315 250 250)"/><circle cx="250" cy="250" r="103" stroke-dasharray="3 6"/><circle cx="250" cy="250" r="90"/></g>
 <circle cx="250" cy="250" r="73" fill="url(#psyGateCore)" stroke="#d5c394" stroke-width="1.6"/><circle cx="250" cy="250" r="63" fill="none" stroke="#91cdb3" stroke-dasharray="1 7"/><text x="250" y="269" text-anchor="middle" fill="#f3e5bc" font-family="Shippori Mincho,serif" font-weight="800" font-size="56">心</text>
 </svg>
-<h2 id="psyGateTitle" class="psy-gate-title">心理の星</h2><p class="psy-gate-label">PSYCHE / MIND ATLAS</p><div class="psy-gate-signal"><i></i><span>ATLAS · SYNCHRONIZED</span></div><div class="psy-gate-progress" aria-hidden="true"><i></i></div><div class="psy-gate-actions"><button type="button" data-psy-enter autofocus>入る / ENTER</button><button type="button" data-psy-enter>スキップ</button></div></div></div></dialog>
+<h2 id="psyGateTitle" class="psy-gate-title" tabindex="-1" autofocus>心理の星</h2><p class="psy-gate-label">PSYCHE / MIND ATLAS</p><div class="psy-gate-progress" aria-hidden="true"><i></i></div></div></div></dialog>
 <script>
 (function(){
  const gate=document.getElementById('psycheGate');if(!gate||typeof gate.showModal!=='function')return;
  if(location.hash||location.search||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  const navigation=performance.getEntriesByType('navigation')[0];if(navigation&&navigation.type!=='navigate')return;
  try{if(sessionStorage.getItem('psyche.gate.seen.v1'))return;sessionStorage.setItem('psyche.gate.seen.v1','1')}catch(_){}
- let timer;const done=()=>{clearTimeout(timer);if(gate.open)gate.close()};
- try{gate.querySelectorAll('[data-psy-enter]').forEach(b=>b.addEventListener('click',done));gate.addEventListener('cancel',e=>{e.preventDefault();done()});gate.addEventListener('close',()=>clearTimeout(timer),{once:true});timer=setTimeout(done,1800);gate.showModal()}catch(_){done()}
+ let timer;const previous=document.activeElement;const done=()=>{clearTimeout(timer);if(gate.open){gate.close();const target=previous&&previous!==document.body&&previous.isConnected?previous:document.querySelector(".mast-atlas .universe-return");target?.focus({preventScroll:true})}};
+ try{gate.addEventListener('cancel',e=>{e.preventDefault();done()});gate.addEventListener('close',()=>clearTimeout(timer),{once:true});timer=setTimeout(done,1800);gate.showModal()}catch(_){done()}
 })();
 </script>
 
