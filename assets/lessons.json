@@ -69,9 +69,9 @@
         "url": "https://www.who.int/publications/i/item/9789240003927"
       }
     ],
-    "video": "assets/shorts/psyche-01.mp4",
+    "video": "assets/shorts/psyche-01.mp4?v=voice26",
     "poster": "assets/shorts/psyche-01.jpg",
-    "vtt": "assets/shorts/psyche-01.vtt",
+    "vtt": "assets/shorts/psyche-01.vtt?v=voice26",
     "videoSeconds": 60
   },
   {
@@ -146,9 +146,9 @@
         "url": "https://www.who.int/news-room/questions-and-answers/item/stress"
       }
     ],
-    "video": "assets/shorts/psyche-02.mp4",
+    "video": "assets/shorts/psyche-02.mp4?v=voice26",
     "poster": "assets/shorts/psyche-02.jpg",
-    "vtt": "assets/shorts/psyche-02.vtt",
+    "vtt": "assets/shorts/psyche-02.vtt?v=voice26",
     "videoSeconds": 60
   },
   {
@@ -218,9 +218,9 @@
         "url": "https://www.who.int/publications/i/item/9789240003927"
       }
     ],
-    "video": "assets/shorts/psyche-03.mp4",
+    "video": "assets/shorts/psyche-03.mp4?v=voice26",
     "poster": "assets/shorts/psyche-03.jpg",
-    "vtt": "assets/shorts/psyche-03.vtt",
+    "vtt": "assets/shorts/psyche-03.vtt?v=voice26",
     "videoSeconds": 60
   },
   {
@@ -291,9 +291,9 @@
         "url": "https://www.who.int/news-room/questions-and-answers/item/stress"
       }
     ],
-    "video": "assets/shorts/psyche-04.mp4",
+    "video": "assets/shorts/psyche-04.mp4?v=voice26",
     "poster": "assets/shorts/psyche-04.jpg",
-    "vtt": "assets/shorts/psyche-04.vtt",
+    "vtt": "assets/shorts/psyche-04.vtt?v=voice26",
     "videoSeconds": 60
   },
   {
@@ -364,9 +364,9 @@
         "url": "https://www.cdc.gov/social-connectedness/about/index.html"
       }
     ],
-    "video": "assets/shorts/psyche-05.mp4",
+    "video": "assets/shorts/psyche-05.mp4?v=voice26",
     "poster": "assets/shorts/psyche-05.jpg",
-    "vtt": "assets/shorts/psyche-05.vtt",
+    "vtt": "assets/shorts/psyche-05.vtt?v=voice26",
     "videoSeconds": 60
   },
   {
@@ -438,9 +438,9 @@
         "url": "https://www.who.int/news-room/questions-and-answers/item/stress"
       }
     ],
-    "video": "assets/shorts/psyche-06.mp4",
+    "video": "assets/shorts/psyche-06.mp4?v=voice26",
     "poster": "assets/shorts/psyche-06.jpg",
-    "vtt": "assets/shorts/psyche-06.vtt",
+    "vtt": "assets/shorts/psyche-06.vtt?v=voice26",
     "videoSeconds": 60
   },
   {
@@ -510,9 +510,9 @@
         "url": "https://www.who.int/publications/i/item/9789240003927"
       }
     ],
-    "video": "assets/shorts/psyche-07.mp4",
+    "video": "assets/shorts/psyche-07.mp4?v=voice26",
     "poster": "assets/shorts/psyche-07.jpg",
-    "vtt": "assets/shorts/psyche-07.vtt",
+    "vtt": "assets/shorts/psyche-07.vtt?v=voice26",
     "videoSeconds": 60
   },
   {
@@ -584,9 +584,9 @@
         "url": "https://dictionary.apa.org/social-interest"
       }
     ],
-    "video": "assets/shorts/psyche-08.mp4",
+    "video": "assets/shorts/psyche-08.mp4?v=voice26",
     "poster": "assets/shorts/psyche-08.jpg",
-    "vtt": "assets/shorts/psyche-08.vtt",
+    "vtt": "assets/shorts/psyche-08.vtt?v=voice26",
     "videoSeconds": 60
   }
 ]

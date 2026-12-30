@@ -13,7 +13,7 @@
   .hs-cap{margin:10px 0 0;min-height:3.4em;padding:10px 14px;border-radius:10px;background:#1f2430;color:#fff;font-size:15px;line-height:1.7}
   .hs-bar{display:flex;align-items:center;gap:12px;margin-top:10px}
   .hs-btn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--hs-accent);color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
-  .hs-voice{flex:none;max-width:140px;height:36px;border:1px solid var(--hs-line);border-radius:8px;background:#fff;font-size:12px;color:var(--hs-ink)}
+  .hs-voice-credit{flex:none;font-size:11px;color:var(--hs-ink);opacity:.8;white-space:nowrap}
   .hs-snd{flex:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--hs-line);background:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
   .hs-snd:focus-visible,.hs-btn:focus-visible,.hs-chip:focus-visible{outline:3px solid #2b6cff;outline-offset:2px}
   .hs-track{position:relative;flex:1;height:10px;border-radius:5px;background:var(--hs-line);cursor:pointer}
@@ -63,7 +63,7 @@
   <div class="hs-bar">
     <button class="hs-btn" type="button" aria-label="再生">▶</button>
     <button class="hs-snd" type="button" aria-label="音声をオン" aria-pressed="false">🔇</button>
-    <select class="hs-voice" aria-label="読み上げの声" title="読み上げの声"></select>
+    <span class="hs-voice-credit" aria-live="polite">VOICEVOX:玄野武宏</span>
     <button class="hs-fs" type="button" aria-label="全画面表示" title="全画面表示（F）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
     <div class="hs-track" role="slider" aria-label="再生位置" tabindex="0" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="hs-fill"></div></div>
     <div class="hs-time">0:00 / 0:00</div>
@@ -806,8 +806,9 @@
   const MECH = -1;
   const CAP = ["自分を考える旅、テーマ2の深掘りです。課題の分離と、対等な人間関係、横の関係について、ノートブックのソースをもとに整理します。", "アドラーは、人間の悩みはすべて対人関係の悩みだと考えました。トラブルの多くは、自分が他人の課題に土足で踏み込むか、他人に自分の課題へ踏み込まれることから生まれます。その根っこには、認められたいという承認欲求があり、他人の期待を満たす生き方に陥ると、自分の人生と他人の人生の区別がつかなくなります。だから最初に、これは誰の課題かを分けるのです。", "課題を分ける基準はシンプルです。その選択によってもたらされる最終的な結果を、引き受けるのは誰か。自分が引き受けるなら自分の課題、相手が引き受けるなら相手の課題です。相手の感情や、自分に対する評価、相手がどう行動するかは、相手の課題になります。", "わかりやすい例が、子どもの勉強です。勉強するかしないかの結果を最終的に引き受けるのは、子ども自身です。叱って無理にやらせるのは介入で、子どもの自立を奪います。親にできるのは、勉強したくなったら援助すると伝えて、信じて見守ることです。ソースは、あなたのため、という言葉が、実はわたしのため、であることが多いと指摘しています。", "介入と援助は、似ているようで正反対です。介入は、相手を自分より低く見て、正しい方向へ導こうと踏み込むこと。その正体は、相手を思い通りに動かす操作だとされます。援助は、相手を対等に見て、困ったときにはいつでも手を貸すと伝えた上で見守ること。違いは、土台にある関係が縦か横かにあります。", "縦の関係は、学歴や地位、収入などで人を上下に分ける関係です。比較と競争が生まれ、やがて他人を敵と感じるようになり、心が休まりません。横の関係は、人はそれぞれ異なるけれど、すべて対等だと考える関係です。違いを上下ではなく個性と捉えます。他者に貢献しようという意識は、横の関係にだけ生まれるとされます。まずは誰か1人とでも、横の関係を築くことが突破口です。", "アドラー心理学では、身近な関係で褒めることも叱ることも勧めません。評価とは、能力のある人がない人に下すもので、縦の関係が前提になっているからです。代わりに、勇気づけを行います。ありがとう、助かるよ、あなたのおかげだ、と、貢献や存在そのものに感謝を伝えることで、相手は自分はできると感じ、自ら課題に向かえるようになります。", "他人にどう評価されるかは、他人の課題です。嫌われることを恐れずに、自分の信じる最善の道を選ぶ態度が、嫌われる勇気です。わざと嫌われることではありません。あわせて、節度なく踏み込んでくる人や、自分の課題を押し付けてくる人とは距離を置く、好かれない知恵も必要だとされています。", "日常での実践です。人間関係で迷ったら、この結果を引き受けるのは誰か、と問います。相手の課題だとわかったら、口出しをやめ、困ったときは手を貸すとだけ伝えます。そして、自分がどう振る舞うか、今後どう関わるかという、自分の課題に集中します。関わるときは、評価や命令ではなく、感謝を伝えます。肩書きではなく、その人の行為を見ることも大切です。", "よくある誤解です。課題の分離は、放任や冷たさとは違います。相手を信じて見守り、援助の用意があると伝えておくことです。始めたばかりの頃は、付き合いが悪くなった、と言われることがありますが、そこで元に戻らないことが大切です。感謝してほしい、変わってほしいと期待するのは、実は相手への介入です。また、悪意を持って踏み込み続ける相手には、距離を置くなど現実的な対策が必要です。", "課題の分離は、対人関係の出発点です。分離だけでは、他人を敵とは見なさなくなっても、仲間とは思えません。その先で、ありのままの自分を受け入れる自己受容、条件をつけずに人を信じる他者信頼、見返りを求めず役に立つ他者貢献を循環させることで、ここに自分の居場所があるという、共同体感覚にたどり着きます。", "ソースによる違いもあります。アドラー心理学では、褒めることも叱ることも行わず、承認欲求は捨てるべきものとします。一方、職場の研修資料では、効果的な褒め方や叱り方、承認欲求を活かした動機づけが勧められています。誰とでも横の関係か、役割と責任を明確にするか。一切介入しないか、統制しつつ自律を支援するか。原理と実務の違いとして受け止めます。", "まとめです。結果を引き受けるのは誰かで課題を分ける。相手の課題には踏み込まない。けれど、困ったときは手を貸すと伝えて見守る。そして、評価ではなく感謝で、横の関係を築く。以上、テーマ2、課題の分離と横の関係の深掘りでした。"];
   S.forEach((s, i) => { s.d = Math.max(s.d, CAP[i].length / 5.0 + 2.5); });
-  const tts = s => s.split("NotebookLM").join("ノートブックエルエム").split("Gemini").join("ジェミニ").split("PDCA").join("ピーディーシーエー").split("一の矢").join("いちのや").split("二の矢").join("にのや").split("恩送り").join("おんおくり").split("我執").join("がしゅう").split("CO₂").join("シーオーツー").split("JASS 5").join("ジャス ファイブ").split("JASS 19").join("ジャス ナインティーン").split("呼び強度").join("よびきょうど").split("豆板").join("まめいた").split("熱橋").join("ねっきょう").split("躯体").join("くたい").split("せっ器").join("せっき").split("防湿").join("ぼうしつ").split("No.2B").join("ナンバーツービー").split("No.4").join("ナンバーフォー").split("BA").join("ビーエー").split("FRP").join("エフアールピー").split("J1").join("ジェイワン").split("J2").join("ジェイツー").split("不動態").join("ふどうたい").split("孔食").join("こうしょく").split("封孔").join("ふうこう").split("糸状腐食").join("しじょうふしょく").split("黄色く").join("きいろく").split("μm").join("マイクロメートル").split("g/m²").join("グラム毎平方メートル").split("㎡").join("平方メートル").split("N/mm²").join("ニュートン毎平方ミリメートル").split("℃").join("度").split("HDZT").join("エイチディーゼットティー").split("HDZ").join("エイチディーゼット").split("SUS").join("サス").split("Low-E").join("ローイー").split("CLT").join("シーエルティー").split("LVL").join("エルブイエル").split("OSB").join("オーエスビー").split("JIS").join("ジス").split("JAS").join("ジャス").split("3から5").join("3から5").split("〜").join("から").split("御影石").join("みかげいし").split("白華").join("はっか").split("凝灰岩").join("ぎょうかいがん").split("粘板岩").join("ねんばんがん").split("素地").join("そじ").split("板目").join("いため").split("柾目").join("まさめ").split("心材").join("しんざい").split("辺材").join("へんざい").split("鋳鉄").join("ちゅうてつ").split("塗膜").join("とまく").split("剥離").join("はくり").split("打継ぎ").join("うちつぎ").split("可使時間").join("かしじかん").split("腐朽").join("ふきゅう").split("木表").join("きおもて").split("析出").join("せきしゅつ").split("防蟻").join("ぼうぎ").split("割肌").join("わりはだ").split("肉やせ").join("にくやせ").split("隅肉").join("すみにく").split("筋かい").join("すじかい").split("胴縁").join("どうぶち").split("座金").join("ざがね").split("小口").join("こぐち").split("SD").join("エスディー").split("SS400").join("エスエスよんひゃく").split("SN材").join("エスエヌざい").split("STKR").join("エスティーケーアール").split("BCR").join("ビーシーアール").split("BCP").join("ビーシーピー").split("SM").join("エスエム").split("SN").join("エスエヌ").split("SS").join("エスエス").split("針入度").join("しんにゅうど").split("路床").join("ろしょう").split("路盤").join("ろばん").split("基層").join("きそう").split("表層").join("ひょうそう").split("骨材").join("こつざい").split("乳剤").join("にゅうざい").split("打換え").join("うちかえ").split("転圧").join("てんあつ").split("敷均し").join("しきならし");
-  const NARR = CAP.map(tts);
+
+  const [VOFF, VDUR] = [[0.0,10.7,36.28,54.64933333333333,78.74666666666667,101.73466666666667,129.97066666666666,155.188,175.168,201.58,229.368,252.11066666666667,278.864],[10.7,25.58,18.3693,24.0973,22.988,28.236,25.2173,19.98,26.412,27.788,22.7427,26.7533,17.484]];
+  S.forEach((s,i) => s.d = Math.max(s.d, VDUR[i] + 0.12));
   // ---------- player ----------
   const starts = []; let total = 0; for (const s of S) { starts.push(total); total += s.d; }
   const btn = root.querySelector('.hs-btn'), snd = root.querySelector('.hs-snd'), track = root.querySelector('.hs-track'), fill = root.querySelector('.hs-fill');
@@ -815,7 +816,7 @@
   starts.slice(1).forEach(s => { const k = document.createElement('div'); k.className = 'hs-tick'; k.style.left = (s / total * 100) + '%'; track.appendChild(k); });
   const chipEls = S.map((s, i) => { const li = document.createElement('li'); const b = document.createElement('button');
     b.type = 'button'; b.className = 'hs-chip'; b.textContent = `${i + 1}. ${s.name}`;
-    b.onclick = () => { unlock(); T = starts[i]; scene = -1; play(); };
+    b.onclick = () => { unlock(); T = starts[i]; if (playing) { enterScene(i); frame(T); } else { scene = -1; play(); } };
     li.appendChild(b); chips.appendChild(li); return b; });
   const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   let T = 0, playing = false, last = 0, scene = -1;
@@ -823,29 +824,11 @@
   const sceneAt = T => { let i = starts.findIndex((s, k) => T >= s && T < s + S[k].d); return i < 0 ? S.length - 1 : i; };
 
   // ---------- sound (Web Audio + Web Speech, 音声ファイル不要) ----------
-  const TTS = 'speechSynthesis' in window;
-  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, jaVoice = null, fanNode = null;
-  const voiceSel = root.querySelector('.hs-voice');
-  const MALE = /(Ichiro|Keita|Otoya|Hattori|Daichi|Naoki|Shota|Takumi|Kenji|男性|Male)/i;
-  const PREF = ['Keita', 'Ichiro', 'Otoya', 'Hattori', 'Daichi', 'Naoki', 'Shota', 'Takumi', 'Kenji'];
-  function pickVoice() {
-    if (!TTS) return;
-    const vs = speechSynthesis.getVoices().filter(v => /^ja/i.test(v.lang) && MALE.test(v.name));
-    const rank = v => { const i = PREF.findIndex(p => v.name.includes(p)); return i < 0 ? 99 : i; };
-    vs.sort((x, y) => rank(x) - rank(y));
-    let saved = null; try { saved = localStorage.getItem('hsVoice'); } catch (e) {}
-    jaVoice = vs.find(v => v.name === saved) || vs[0] || null;
-    if (voiceSel) { voiceSel.innerHTML = '';
-      vs.forEach(v => { const o = document.createElement('option'); o.value = v.name;
-        o.textContent = v.name.replace(/^Microsoft\s*/, '').replace(/\s*(Online|Desktop).*$/, '').replace(/\s*-\s*Japanese.*$/, '');
-        if (jaVoice && v.name === jaVoice.name) o.selected = true; voiceSel.appendChild(o); });
-      voiceSel.hidden = vs.length === 0; }
-  }
-  if (voiceSel) { voiceSel.hidden = true; voiceSel.onchange = () => {
-    const v = speechSynthesis.getVoices().find(x => x.name === voiceSel.value);
-    if (v) { jaVoice = v; try { localStorage.setItem('hsVoice', v.name); } catch (e) {} if (soundOn && playing) speak(sceneAt(T)); } }; }
-
-  if (TTS) { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+  const narration = new Audio('assets/voice/psyche-02.mp3?v=20261230');
+  narration.preload = 'metadata';
+  let soundOn = false, AC = null, master, bgmGain, nextBeat = 0, beatIdx = 0, schedTimer = null, speaking = false, fanNode = null;
+  const credit = root.querySelector('.hs-voice-credit');
+  narration.addEventListener('error', () => { if (credit) credit.textContent = '収録音声を読み込めません'; });
   function unlock() {                       // ユーザー操作の中で一度だけ音を有効化
     if (soundOn) return;
     soundOn = true; setSnd();
@@ -855,7 +838,6 @@
       if (!master) { master = AC.createGain(); master.gain.value = 0.9; master.connect(AC.destination);
         bgmGain = AC.createGain(); bgmGain.gain.value = 0.0; bgmGain.connect(master); }
     } catch (e) { AC = null; }
-    if (TTS) { const u = new SpeechSynthesisUtterance(''); speechSynthesis.speak(u); }   // iOSの解錠
   }
   function mute() { soundOn = false; setSnd(); stopSpeech(); stopBgm(); fan(false); }
   function setSnd() { snd.textContent = soundOn ? '🔊' : '🔇'; snd.setAttribute('aria-label', soundOn ? '音声をオフ' : '音声をオン'); snd.setAttribute('aria-pressed', soundOn); }
@@ -911,7 +893,7 @@
     duck();
   }
   function stopBgm() { if (schedTimer) { clearInterval(schedTimer); schedTimer = null; } stopDrone(); if (bgmGain) bgmGain.gain.setTargetAtTime(0, AC.currentTime, .3); }
-  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.09 : 0.2, AC.currentTime, .8); }
+  function duck() { if (bgmGain && soundOn) bgmGain.gain.setTargetAtTime(speaking ? 0.025 : 0.075, AC.currentTime, .8); }
 
   // 効果音
   function pop() {
@@ -935,18 +917,29 @@
   }
 
   // ナレーション
-  let utt = null;
+  let speakingScene = -1, audioEpoch = 0;
   function speak(i) {
     stopSpeech();
-    if (!TTS || !soundOn) return;
-    const u = new SpeechSynthesisUtterance(NARR[i]);
-    u.lang = 'ja-JP'; if (jaVoice) u.voice = jaVoice; u.rate = 1.12; u.pitch = 1.0; u.volume = 1;
-    u.onstart = () => { speaking = true; duck(); };
-    u.onend = u.onerror = () => { if (utt === u) { speaking = false; utt = null; duck(); } };
-    utt = u; speaking = true; duck();
-    speechSynthesis.speak(u);
+    if (!soundOn || !playing) return;
+    const local = Math.max(0,T - starts[i]);
+    if (local >= VDUR[i] - .07) return;
+    speakingScene = i;
+    const epoch = audioEpoch;
+    try { narration.currentTime = VOFF[i] + local; }
+    catch (e) { speakingScene = -1; return; }
+    speaking = true; duck();
+    narration.play().catch(() => { if (audioEpoch === epoch) {
+      speakingScene = -1; speaking = false; duck();
+      if (credit) credit.textContent = '音声が出ない場合は再生を押してください';
+    } });
+    if (credit) credit.textContent = 'VOICEVOX:玄野武宏';
   }
-  function stopSpeech() { if (TTS) { utt = null; speaking = false; speechSynthesis.cancel(); duck(); } }
+  function stopSpeech() {
+    audioEpoch++; speakingScene = -1; speaking = false; narration.pause(); duck();
+  }
+  narration.addEventListener('timeupdate', () => {
+    if (speakingScene >= 0 && !narration.seeking && narration.currentTime >= VOFF[speakingScene] + VDUR[speakingScene] - .20) stopSpeech();
+  });
 
   // ---------- render & loop ----------
   function frame(T) {
@@ -971,10 +964,11 @@
     if (!playing) return;
     const dt = Math.min(.1, (now - last) / 1000); last = now;
     const i = sceneAt(T), end = starts[i] + S[i].d;
-    // ナレーションが続いている間はシーンの最後で待つ（最大6秒）
-    const holding = soundOn && speaking && T + dt >= end - 0.02 && (holdT += dt) < 6;
-    if (!holding) { holdT = 0; T += dt; }
-    if (T >= total) { T = total - 0.001; playing = false; stopBgm(); fan(false); setBtn(); }
+    if (speakingScene >= 0 && !narration.paused && !narration.seeking && narration.currentTime >= VOFF[i] && narration.currentTime < VOFF[i] + VDUR[i] - .20) {
+      T = starts[i] + narration.currentTime - VOFF[i];
+    } else { T += dt; }
+    if (speakingScene >= 0 && (T - starts[i] >= VDUR[i] - .20 || narration.currentTime >= VOFF[i] + VDUR[i] - .20)) stopSpeech();
+    if (T >= total) { T = total - 0.001; playing = false; stopSpeech(); stopBgm(); fan(false); setBtn(); }
     const j = sceneAt(T); if (j !== scene && playing) enterScene(j);
     frame(T); if (playing) requestAnimationFrame(loop);
   }
@@ -984,7 +978,7 @@
     if (T >= total - .01) { T = 0; scene = -1; }
     if (!playing) { playing = true; last = performance.now(); startBgm();
       const i = sceneAt(T);
-      if (scene !== i || T - starts[i] < 1) enterScene(i); else fan(i === MECH);
+      if (scene !== i) enterScene(i); else { speak(i); fan(i === MECH); }
       requestAnimationFrame(loop); }
     setBtn();
   }
@@ -1001,8 +995,9 @@
   };
   const seek = e => { const r = track.getBoundingClientRect(); T = cl((e.clientX - r.left) / r.width) * total; scene = sceneAt(T); stopSpeech(); fan(playing && scene === MECH); frame(T); };
   track.addEventListener('pointerdown', e => { seek(e); track.setPointerCapture(e.pointerId); track.onpointermove = seek; });
-  track.addEventListener('pointerup', () => track.onpointermove = null);
-  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); frame(T); e.preventDefault(); });
+  track.addEventListener('pointerup', () => { track.onpointermove = null; if (playing) speak(sceneAt(T)); });
+  track.addEventListener('pointercancel', () => { track.onpointermove = null; if (playing) speak(sceneAt(T)); });
+  track.addEventListener('keydown', e => { if (e.key === 'ArrowRight') T = Math.min(total - .01, T + 3); else if (e.key === 'ArrowLeft') T = Math.max(0, T - 3); else return; scene = sceneAt(T); stopSpeech(); if (playing) speak(scene); frame(T); e.preventDefault(); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && playing) pause(); });
   // 画面に入ったら無音で自動再生（ブラウザの制約で音は最初のタップ後から）
   if (!reduce && 'IntersectionObserver' in window) {
