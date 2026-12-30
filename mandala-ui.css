@@ -1,0 +1,136 @@
+/* PSYCHE | 心の図譜 — original eightfold geometric design.
+   Ink, jade, antique gold, cinnabar. Decorations are abstract geometry,
+   not reproductions of religious talismans or assertions of efficacy. */
+:root{
+ --m-ink:#e7eee4;--m-muted:#a8beb8;--m-bg:#071617;--m-panel:#102829;--m-line:#526c61;
+ --m-jade:#80e3c4;--m-gold:#e3c88c;--m-red:#d07470;--m-paper:#f2eddf;--m-paper-ink:#253831;
+ --m-serif:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+ --m-sans:"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,sans-serif;
+}
+body.mandala-home{--bg:var(--m-bg);--bg2:var(--m-panel);--ink:var(--m-ink);--mute:var(--m-muted);--gold:var(--m-gold);--gold2:#f4e4b9;--paper:var(--m-panel);--paperInk:var(--m-ink);font-family:var(--m-sans);background:#071617;color:var(--m-ink)}
+body.mandala-home::before{background:
+ radial-gradient(ellipse at 82% 7%,#244b474d,transparent 55%),
+ radial-gradient(ellipse at 5% 44%,#3b252f39,transparent 58%),
+ repeating-linear-gradient(0deg,transparent 0 45px,#80c7b509 45.5px 46px),
+ repeating-linear-gradient(90deg,transparent 0 45px,#80c7b509 45.5px 46px),#071617}
+.mandala-home a:focus-visible,.mandala-home .star:focus-visible,.mandala-report a:focus-visible,.mandala-player a:focus-visible{outline:3px solid var(--m-jade);outline-offset:4px}
+.mast-atlas{max-width:1300px;margin:auto;padding:16px max(5vw,18px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #d9c38e44;gap:16px}
+.atlas-logo{display:flex;align-items:center;gap:12px;font:700 16px/1.3 var(--m-serif);letter-spacing:.12em;color:#e5cf97}
+.atlas-logo small{display:block;font:600 10px/1.4 var(--m-sans);letter-spacing:.12em;color:var(--m-jade);margin-top:3px}
+.seal{width:42px;height:42px;display:grid;place-items:center;position:relative;border:2px solid #d07470;color:#f1a29c;font:700 23px/1 var(--m-serif);background:#482b2d;box-shadow:inset 0 0 0 3px #071617,0 0 14px #d0747025;flex:none}
+.atlas-tagline{font:600 12px/1.3 ui-monospace,monospace;color:var(--m-muted);letter-spacing:.12em;text-align:right}
+.mandala-home .band{max-width:1300px;padding:clamp(24px,4vw,58px) max(5vw,18px)}
+.mandala-home .hero{grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);position:relative;gap:clamp(24px,4.5vw,64px);padding-top:clamp(28px,5vw,66px);padding-bottom:clamp(20px,3vw,48px)}
+.mandala-home .copy{position:relative;z-index:2}
+.mandala-home .kicker{color:var(--m-jade);font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.18em;margin:0 0 16px}
+.mandala-home h1{font:800 clamp(39px,6vw,74px)/1.13 var(--m-serif);color:#f1e2ba;text-shadow:0 0 36px #b8e9c529;margin:0;letter-spacing:.04em}
+.mandala-home .lead{font-size:17px;line-height:1.95;color:var(--m-ink);margin:21px 0 24px}
+.mandala-home .meta{font-size:14px;color:var(--m-muted);line-height:1.7}
+.mandala-home .row{gap:9px}
+.mandala-home .btn{border-radius:3px;border:1px solid #c0a76f;min-height:50px;box-shadow:inset 0 0 0 3px #163031;padding:8px 17px;font-size:15px;line-height:1.4}
+.mandala-home .btn.solid{background:#e3c88c;color:#102222;box-shadow:inset 0 0 0 3px #c9ab70}
+.mandala-home .btn.solid:hover{background:#f4e7bf}
+.mandala-home .btn.line{background:#102829;color:#e3c88c}
+.mandala-home .btn.line:hover{background:#1d4440;color:#fff3d1}
+.atlas-controls{display:flex;gap:8px;margin-top:18px;align-items:center}
+.atlas-controls button{border:1px solid #638376;color:var(--m-jade);background:#102829;min-height:44px;border-radius:3px;font:600 13px/1.4 var(--m-sans);padding:8px 12px;cursor:pointer}
+.atlas-controls .map-instruction{font-size:13px;color:var(--m-muted)}
+.atlas-controls button:focus-visible{outline:3px solid var(--m-jade);outline-offset:3px}
+.mandala-home .fig{max-width:660px;width:100%;isolation:isolate;aspect-ratio:1/1}
+.mandala-home .fig::before{content:"";position:absolute;inset:10%;background:radial-gradient(circle,#153f3c90,#07161700 70%);z-index:-1;filter:blur(12px)}
+.mandala-home .fig svg{overflow:visible}
+.mandala-home .star{text-decoration:none;cursor:pointer;outline:none}
+.mandala-home .star .node-label{fill:#eff4e7;font-family:var(--m-sans);font-weight:700;font-size:19px;paint-order:stroke;stroke:#0c1e1d;stroke-width:4px;stroke-linejoin:round}
+.mandala-home .star .node-num{fill:#fff1c6;font-family:ui-monospace,monospace;font-weight:700;font-size:14px;letter-spacing:.08em}
+.mandala-home .star .node-panel{fill:#142e2e;stroke:#d9c38e;stroke-width:1.5}
+.mandala-home .star .node-light{fill:#80e3c4;opacity:.16}
+.mandala-home .star:hover .node-panel,.mandala-home .star:focus-visible .node-panel,.mandala-home .star.selected .node-panel{fill:#23564e;stroke:#afffe2;stroke-width:3px}
+.mandala-home .star:hover .node-light,.mandala-home .star:focus-visible .node-light,.mandala-home .star.selected .node-light{opacity:.43}
+.mandala-home .star:focus-visible .node-focus{stroke:#fff0c7;stroke-width:3px;opacity:1}
+.mandala-home .atlas-rotate{transform-origin:50% 50%;transform-box:fill-box;animation:atlasRotate 130s linear infinite}
+.mandala-home .atlas-inner{transform-origin:50% 50%;transform-box:fill-box;animation:atlasRotate 180s linear infinite reverse}
+@keyframes atlasRotate{to{transform:rotate(360deg)}}
+.mandala-home .atlas-pulse{animation:atlasPulse 7s ease-in-out infinite}
+@keyframes atlasPulse{0%,100%{opacity:.43}50%{opacity:.85}}
+.mandala-home.motion-paused .atlas-rotate,.mandala-home.motion-paused .atlas-inner,.mandala-home.motion-paused .atlas-pulse{animation-play-state:paused}
+.mandala-home h2{font:800 clamp(28px,3.8vw,40px)/1.32 var(--m-serif);color:#f1e0ae;letter-spacing:.08em}
+.mandala-home .sub{font-size:16px;line-height:1.8;color:var(--m-muted);max-width:44em}
+.atlas-overline{text-align:center;color:var(--m-jade);font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.16em;margin:0 0 10px}
+.mandala-home .grid{gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,350px),1fr))}
+.mandala-home .card{position:relative;overflow:hidden;background:linear-gradient(145deg,#132c2c,#0a1b1e);color:var(--m-ink);border:1px solid #7c927f;border-radius:3px;box-shadow:inset 0 0 0 4px #0a1b1e,0 12px 35px #0006;padding:22px;gap:8px;scroll-margin-top:18px}
+.mandala-home .card::after{content:"";position:absolute;inset:6px;pointer-events:none;border:1px solid #d3bf8452}
+.mandala-home .card.selected{border-color:var(--m-jade);box-shadow:inset 0 0 0 4px #244a436e,0 0 28px #6ac6a928}
+.mandala-home .card .no{font:600 13px/1.4 ui-monospace,monospace;color:#b0e0cb;letter-spacing:.04em}
+.mandala-home .card .no b{width:38px;height:38px;border:1px solid #cf7774;box-shadow:inset 0 0 0 3px #102829;border-radius:2px;background:#693d3a!important;color:#ffddbb;font-family:var(--m-serif);font-size:20px}
+.mandala-home .card h3{font:800 24px/1.36 var(--m-serif);color:#f3e2b7;letter-spacing:.015em}
+.mandala-home .card .tag{font:500 16px/1.65 var(--m-sans);color:#b6d8cd}
+.mandala-home .keys li{font-size:14px;border:1px solid #577e70;background:#0e2624;color:#e2eee4;border-radius:3px;padding:4px 9px}
+.mandala-home .acts a{min-height:48px;font-size:14px;font-weight:700;border-radius:3px;position:relative;z-index:1}
+.mandala-home .acts .v{background:#c8ac73;color:#102421;border:1px solid #d8bd82;box-shadow:inset 0 0 0 2px #e0c68f}
+.mandala-home .acts .v:hover{background:#ebd7aa}
+.mandala-home .acts .r{border:1px solid #91cebb;color:#bee8d6;background:#163b36}
+.mandala-home .acts .r:hover{background:#24554b;color:white}
+.mandala-home .acts .g{color:var(--m-muted)}
+.mandala-home .how>div{border:1px solid #718477;border-top:3px solid #c8ac73;padding:18px;background:#0e2727}
+.mandala-home .how b{font-family:var(--m-serif);color:#ead7ab}
+.mandala-home .how p{font-size:16px}
+.mandala-home footer{color:var(--m-muted);border-color:#7997895e;font-size:14px;line-height:1.75}
+@media(max-width:820px){
+ .atlas-tagline{font-size:10px}.mast-atlas{padding:12px 18px}
+ .mandala-home .hero{grid-template-columns:1fr;gap:8px;padding-top:23px}
+ .mandala-home .fig{max-width:510px;order:1}
+ .mandala-home .copy{order:0}
+ .mandala-home .kicker{font-size:11px;margin-bottom:8px}
+ .mandala-home h1{font-size:clamp(36px,9vw,55px)}
+ .mandala-home .lead{font-size:16px;line-height:1.75;margin:12px 0 18px}
+ .mandala-home .btn{min-height:46px;padding:6px 12px;font-size:14px}
+ .mandala-home .meta{font-size:13px;margin:9px 0}
+ .atlas-controls{margin-top:10px}
+ .mandala-home .fig{max-width:min(100%,450px)}
+ .mandala-home .sub{margin-bottom:22px}
+}
+@media(max-width:380px){
+ .mast-atlas{padding-inline:14px}.atlas-logo{font-size:14px}.atlas-logo small{font-size:9px}.seal{width:35px;height:35px;font-size:20px}
+ .atlas-tagline{font-size:9px}.mandala-home .band{padding-inline:14px}
+ .mandala-home .card{padding:19px}.mandala-home .card h3{font-size:22px}
+ .mandala-home .star .node-label{font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.mandala-home .atlas-rotate,.mandala-home .atlas-inner,.mandala-home .atlas-pulse{animation:none!important}.mandala-home *{scroll-behavior:auto!important;transition:none!important}}
+/* Reading room: light ivory for long-form report content, with ink-green
+   site chrome. Original embedded charts/SVGs keep their authored colors. */
+.mandala-report{--navy:#365f51;--navy2:#102f2d;--line:#c7ccb6;--bg:#e8e5d8;--accent:#e3c88c;font-family:var(--m-sans);color:#263b32;background:#e8e5d8}
+.mandala-report header{position:relative;overflow:hidden;background:radial-gradient(ellipse at 100% 10%,#315c50,transparent 64%),#102c2b;border-bottom:4px solid #c4a66d;color:#f4e5be}
+.mandala-report header h1{font-family:var(--m-serif);color:#f5e4ba;line-height:1.45}
+.mandala-report header .kick{background:#183e36;border:1px solid #c4a66d;border-radius:3px;color:#e5d7ad}
+.mandala-report header p,.mandala-report .meta{color:#bad6ca}
+.mandala-report .wrap{max-width:1040px}
+.mandala-report section,.mandala-report nav.toc{border-radius:4px;border:1px solid #b5bfab;background:#fffcf4;box-shadow:0 3px 0 #88947723}
+.mandala-report h2{font-family:var(--m-serif);color:#2c594a;border-left:5px solid #a67f4d;line-height:1.5}
+.mandala-report h3{color:#2c594a}
+.mandala-report .key{background:#edf2e8;border:1px solid #c0d0bd;border-radius:3px}
+.mandala-report th{background:#315b4d}
+.mandala-report tr:nth-child(even) td{background:#f1f4ea}
+.mandala-report .video{background:#163b34;color:#e6d9b1;border-radius:3px;border:1px solid #799987}
+.mandala-report .video a{color:#f3e1b3}
+.mandala-report .video a:hover{text-decoration:underline}
+.atlas-return{max-width:1040px;margin:0 auto;padding:12px 20px;display:flex;gap:14px;align-items:center;justify-content:space-between}
+.atlas-return a{color:#dfcca1;background:#163a34;border:1px solid #8ba68e;border-radius:3px;padding:8px 12px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none;font:600 14px/1.4 var(--m-sans)}
+.atlas-return a:focus-visible,.atlas-return a:hover{border-color:#e3c88c;color:#fff1ce}
+.atlas-return span{font:650 12px/1.4 ui-monospace,monospace;letter-spacing:.10em;color:#9cc1b0}
+.mandala-report .atlas-return{max-width:none;background:#0c2523}
+@media(max-width:620px){.mandala-report header{padding-top:26px}.mandala-report header h1{font-size:26px}.mandala-report .atlas-return{padding:10px 16px}.atlas-return span{font-size:10px}.atlas-return a{font-size:13px}.mandala-report section{padding:18px 15px}.mandala-report .wrap{padding-inline:16px}.mandala-report .tbl{overflow-x:auto}.mandala-report .keys{grid-template-columns:1fr}}
+/* The player controls change, never the animation canvas or narration. */
+.mandala-player{margin:0;background:radial-gradient(ellipse at 80% 0,#173b37,transparent 68%),#08191a;color:#e6eee4;font-family:var(--m-sans)}
+.mandala-player .atlas-return{padding-inline:max(3vw,16px)}
+.mandala-player .hs-player{--hs-ink:#e7eee4;--hs-accent:#cdb47d;--hs-sub:#afc8bc;--hs-line:#52736a;padding:0 16px;box-sizing:border-box;font-family:var(--m-sans);margin-top:12px}
+.mandala-player .hs-stage{border:1px solid #bdad76;border-radius:4px;box-shadow:0 0 0 4px #27443e,0 13px 40px #0008}
+.mandala-player .hs-cap{background:#112e2b;border-color:#657f6f;color:#eff3e5;border-radius:3px}
+.mandala-player .hs-btn{background:#e3c88c;color:#102d28;border-radius:3px}
+.mandala-player .hs-snd,.mandala-player .hs-fs,.mandala-player .hs-voice{background:#183b36;color:#e6eee4;border-color:#739888;border-radius:3px}
+.mandala-player .hs-track{background:#33534b}.mandala-player .hs-fill{background:linear-gradient(90deg,#81c7a9,#e3c88c)}
+.mandala-player .hs-chip{background:#193b36;color:#e7eee4;border-color:#739888;border-radius:3px;min-height:40px}
+.mandala-player .hs-chip[aria-current=true]{background:#d8bf86;color:#112b25;border-color:#e3c88c}
+.mandala-player .hs-text summary{color:#e3c88c}
+.mandala-player .hs-player:fullscreen,.mandala-player .hs-player:-webkit-full-screen,.mandala-player .hs-player.hs-pfs{background:#08191a}
+@media(max-width:620px){.mandala-player .hs-bar{flex-wrap:wrap;gap:7px}.mandala-player .hs-voice{flex:1;max-width:calc(100% - 160px);min-width:80px}.mandala-player .hs-track{flex:1 1 calc(100% - 95px)}.mandala-player .hs-time{flex:0 0 83px}.mandala-player .hs-player{padding:0 12px}.mandala-player .hs-cap{font-size:15px}}
+@media print{.mandala-report .atlas-return{display:none}.mandala-report{background:#fff}.mandala-report section{box-shadow:none}}
