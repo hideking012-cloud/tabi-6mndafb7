@@ -82,7 +82,7 @@ html:has(#psycheGate[open]){overflow:hidden}
 .psy-gate-symbol .outer{transform-origin:50% 50%;animation:psyGateSpin 24s linear infinite}
 .psy-gate-symbol .petals{transform-origin:50% 50%;animation:psyGateSpinBack 42s linear infinite}
 @keyframes psyGateSpin{to{transform:rotate(360deg)}}@keyframes psyGateSpinBack{to{transform:rotate(-360deg)}}
-.psy-gate-title{margin:2px 0 0;font:800 clamp(42px,9vw,76px)/1.12 "Shippori Mincho","Yu Mincho",serif;letter-spacing:.07em;color:#f1e9c8;text-shadow:0 0 26px #bde5c73b}
+#psycheGate .psy-gate-title{margin:2px 0 0;font:800 clamp(42px,9vw,76px)/1.12 "Shippori Mincho","Yu Mincho",serif;letter-spacing:.07em;color:#f1e9c8;text-shadow:0 0 26px #bde5c73b}
 .psy-gate-label{font:700 clamp(11px,2.8vw,15px)/1.2 ui-monospace,monospace;color:#bce3cf;letter-spacing:.2em;margin:0 0 10px}
 .psy-gate-signal{display:flex;gap:10px;justify-content:center;align-items:center;color:#c1e4d1;font:600 10px/1.4 ui-monospace,monospace;letter-spacing:.16em}
 .psy-gate-signal i{display:block;width:7px;height:7px;border-radius:50%;background:#a2dfbe;box-shadow:0 0 10px #86e3ad}
@@ -94,7 +94,7 @@ html:has(#psycheGate[open]){overflow:hidden}
 #psycheGate button:first-child{background:#b6d8ba;color:#10231d;border-color:#e9dfb0}
 #psycheGate button:hover{border-color:#f0dfb6}
 #psycheGate button:focus-visible{outline:2px solid #f0dfb6;outline-offset:3px}
-@media(max-height:490px){.psy-gate-symbol{width:min(40vw,37vh,260px)}.psy-gate-main{gap:2px}.psy-gate-title{font-size:clamp(32px,6vw,50px)}.psy-gate-label{margin-bottom:3px}.psy-gate-progress{margin:4px}}
+@media(max-height:490px){.psy-gate-symbol{width:min(40vw,37vh,260px)}.psy-gate-main{gap:2px}#psycheGate .psy-gate-title{font-size:clamp(32px,6vw,50px)}.psy-gate-label{margin-bottom:3px}.psy-gate-progress{margin:4px}}
 @media(prefers-reduced-motion:reduce){#psycheGate{animation:none}.psy-gate-symbol .outer,.psy-gate-symbol .petals,.psy-gate-progress i{animation:none}}
 </style></head>
 <body class="mandala-home">
