@@ -36,3 +36,98 @@ body.psy-presentation>.hs-player{height:100%!important;min-height:0!important}
 .psy-present-safety{padding:0 10px;min-height:0;max-height:25vh;overflow:auto;color:#e6e7c9;background:#142f29;font-size:12px}
 .psy-present-safety summary{cursor:pointer;font-weight:700;min-height:27px;display:list-item;line-height:1.4;padding:6px}
 .psy-present-safety>.psy-safety{margin:0!important;max-width:none!important;padding:6px 10px!important;line-height:1.45;font-size:13px}
+
+/* 2026-12-31: phone captions use a separate, fixed two-line scroll region.
+   Scoped to long chapter animations; short video and report layouts are unchanged.
+   Keep the complete narration in the DOM; never line-clamp or hide overflow. */
+@media (max-width:767px), (orientation:landscape) and (max-height:520px) and (max-width:1200px) {
+  body.mandala-player {
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  body.mandala-player .hs-cap,
+  body.psy-presentation .hs-cap {
+    box-sizing:border-box;
+    min-width:0;
+    min-height:0!important;
+    height:44px;
+    max-height:44px!important;
+    font-size:13px!important;
+    line-height:18px!important;
+    padding:3px 9px!important;
+    overflow-y:auto!important;
+    overflow-x:hidden!important;
+    overscroll-behavior-y:contain;
+    -webkit-overflow-scrolling:touch;
+    overflow-wrap:anywhere;
+    white-space:normal;
+    -webkit-text-size-adjust:100%;
+    text-size-adjust:100%;
+  }
+  body.psy-presentation>.hs-player {
+    grid-template-rows:minmax(0,1fr) 44px auto auto!important;
+    gap:4px;
+    padding:3px!important;
+  }
+  body.psy-presentation .hs-cap {
+    align-self:stretch;
+    position:relative;
+    inset:auto;
+  }
+  /* Direct legacy full-screen uses the same dedicated rows as the viewer. */
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) {
+    display:grid!important;
+    grid-template-rows:minmax(0,1fr) 44px auto;
+    gap:4px;
+    width:100%!important;
+    height:100vh!important;
+    height:100dvh!important;
+    min-height:0;
+    margin:0!important;
+    padding:3px 5px!important;
+  }
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) :is(.hs-stage,.hs-cap,.hs-bar) {
+    width:100%!important;
+    margin:0!important;
+    min-width:0;
+  }
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) .hs-stage {
+    position:relative;
+    min-height:0;
+    overflow:hidden;
+  }
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) .hs-stage canvas {
+    position:absolute;
+    inset:0;
+    width:100%!important;
+    height:100%!important;
+    object-fit:contain!important;
+    aspect-ratio:auto!important;
+  }
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) .hs-voice-credit {
+    display:none;
+  }
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) .hs-bar {
+    gap:5px;
+  }
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) .hs-time {
+    font-size:11px;
+    min-width:64px;
+  }
+}
+@media (orientation:landscape) and (max-height:520px) and (max-width:1200px) {
+  body.mandala-player .hs-cap,
+  body.psy-presentation .hs-cap {
+    height:40px;
+    max-height:40px!important;
+    font-size:13px!important;
+    line-height:16px!important;
+    padding:3px 9px!important;
+  }
+  body.psy-presentation>.hs-player {
+    grid-template-rows:minmax(0,1fr) 40px auto auto!important;
+  }
+  body.mandala-player .hs-player:is(.hs-pfs,:fullscreen,:-webkit-full-screen) {
+    grid-template-rows:minmax(0,1fr) 40px auto;
+  }
+}
