@@ -69,10 +69,44 @@ const LESSONS = [
         "url": "https://www.who.int/publications/i/item/9789240003927"
       }
     ],
-    "video": "assets/shorts/psyche-01.mp4?v=voice26",
-    "poster": "assets/shorts/psyche-01.jpg",
-    "vtt": "assets/shorts/psyche-01.vtt?v=voice26",
-    "videoSeconds": 60
+    "video": "assets/shorts/psyche-01.mp4?v=cinematic-20261231-v4",
+    "poster": "assets/shorts/psyche-01.jpg?v=cinematic-20261231-v4",
+    "vtt": "assets/shorts/psyche-01.vtt?v=cinematic-20261231-v4",
+    "videoSeconds": 100,
+    "shortTranscript": [
+      {
+        "title": "発表前の迷い",
+        "narration": "もう十分なはず。なのに、閉じられない。発表前、資料を何度も直すことはありませんか。"
+      },
+      {
+        "title": "過去と環境の影響",
+        "narration": "前回の失敗や環境が、今の気持ちに影響することはあります。原因を理解することは、大切な手がかりです。"
+      },
+      {
+        "title": "目的論という見方",
+        "narration": "アドラーの目的論は、行動を目的から見る学説です。不安を自分で選んだ、という意味ではありません。原因と目的は両方考えられます。"
+      },
+      {
+        "title": "次の選択",
+        "narration": "過去は変えられません。でも、次に何をしたいかは考え直せる場合があります。無理に前向きになる必要はありません。"
+      },
+      {
+        "title": "小さな実践例",
+        "narration": "ここからは一つの実践例です。5分だけ時間を区切り、聞き手へ伝えたいことを一行書く。小さな行動から試します。"
+      },
+      {
+        "title": "支援・休息・相談",
+        "narration": "同僚が「質問は一緒に答えますよ」と声をかける。休むことも、信頼できる人や専門家に相談することも選択肢です。"
+      },
+      {
+        "title": "できる範囲の行動",
+        "narration": "同僚と分担できて、準備が少し進みました。不安を消すことが目標ではありません。できる範囲で、自分の選択に目を向けます。"
+      },
+      {
+        "title": "二つの問い",
+        "narration": "今日、何を大切にしたいですか。今、選べる小さな行動は何ですか。決められない日は、後で考えても大丈夫です。"
+      }
+    ]
   },
   {
     "no": 2,

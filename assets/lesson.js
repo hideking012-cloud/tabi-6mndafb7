@@ -7,7 +7,7 @@ $('reportlink').href=l.file+'_report.html';$('readreport').href=l.file+'_report.
 // Legacy short-slide entry now resolves to the full-length explanation.
 function resolveStage(){if(location.hash==='#slides')location.replace(l.file+'_animation.html');}resolveStage();window.addEventListener('hashchange',resolveStage);
 $('references').innerHTML=l.sources.map(s=>'<li><a target="_blank" rel="noopener noreferrer" href="'+esc(s.url)+'">'+esc(s.label)+'</a></li>').join('');
-$('transcript').innerHTML=l.scenes.map((s,i)=>'<p><strong>'+String(i+1).padStart(2,'0')+' '+esc(s.title)+'</strong><br>'+esc(s.narration)+'</p>').join('');
+$('transcript').innerHTML=(l.shortTranscript||l.scenes).map((s,i)=>'<p><strong>'+String(i+1).padStart(2,'0')+' '+esc(s.title)+'</strong><br>'+esc(s.narration)+'</p>').join('');
 $('otherThemes').innerHTML=LESSONS.map(x=>'<a '+(x.no===l.no?'aria-current="page" ':'')+'href="lesson.html?theme='+x.no+'">'+String(x.no).padStart(2,'0')+' / '+esc(x.title)+'</a>').join('');
 if(l.video){$('shortmeta').textContent=l.videoSeconds+'秒／Full HD（1920×1080）／字幕・男性ナレーション（VOICEVOX:玄野武宏）／BGMなし';$('player').innerHTML='<video id="shortVideo" controls playsinline preload="none" poster="'+esc(l.poster)+'"><source src="'+esc(l.video)+'" type="video/mp4"><track kind="captions" label="日本語" srclang="ja" src="'+esc(l.vtt)+'">この端末で動画を再生できない場合は下の字幕全文をご利用ください。</video>'}
 else{$('shortmeta').textContent='短編映像の調整中です。先に説明スライド・字幕台本から学習できます。';$('player').innerHTML='<div class="short-fallback"><p>短編の制作中<br>先に <a href="'+esc(l.file+'_animation.html')+'">説明スライド</a> と字幕全文をご覧ください</p></div>'}
