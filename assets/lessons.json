@@ -178,12 +178,58 @@
       {
         "label": "WHO：ストレスへの対処",
         "url": "https://www.who.int/news-room/questions-and-answers/item/stress"
+      },
+      {
+        "label": "APA心理学辞典：共同体感覚（学説の背景）",
+        "url": "https://dictionary.apa.org/social-interest"
+      },
+      {
+        "label": "WHO：職場のメンタルヘルス（現代の実践）",
+        "url": "https://www.who.int/news-room/fact-sheets/detail/mental-health-at-work"
+      },
+      {
+        "label": "厚生労働省：総合労働相談コーナー（ハラスメントを含む）",
+        "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html"
       }
     ],
-    "video": "assets/shorts/psyche-02.mp4?v=voice26",
-    "poster": "assets/shorts/psyche-02.jpg",
-    "vtt": "assets/shorts/psyche-02.vtt?v=voice26",
-    "videoSeconds": 60
+    "video": "assets/shorts/psyche-02.mp4?v=cinematic-20261231-p02-v4",
+    "poster": "assets/shorts/psyche-02.jpg?v=cinematic-20261231-p02-v4",
+    "vtt": "assets/shorts/psyche-02.vtt?v=cinematic-20261231-p02-v4",
+    "videoSeconds": 112,
+    "shortTranscript": [
+      {
+        "title": "返信を待つとき",
+        "narration": "資料を送ったあと、返事がない。つい画面が気になる。どこまでが自分の役割でしょう。"
+      },
+      {
+        "title": "課題の分離という見方",
+        "narration": "課題の分離は、アドラー心理学をもとに紹介される見方の一つです。誰が何を決め、誰に影響するかを整理します。"
+      },
+      {
+        "title": "自分と相手の範囲",
+        "narration": "目的と期限を伝え、業務に必要な返信は確認します。相手がどう受け止めるかまでは、こちらで決められません。"
+      },
+      {
+        "title": "共同の責任",
+        "narration": "仕事の期限や安全は、共同で守る場合があります。担当を決め、判断する立場の人にも早めに伝えます。確認や報告は続けます。"
+      },
+      {
+        "title": "援助と選択",
+        "narration": "課題を分けることは、突き放すことではありません。何を手伝えるか聞き、範囲を一緒に決めます。断る自由もあります。"
+      },
+      {
+        "title": "役割と尊重",
+        "narration": "横の関係は、役割をなくすことではありません。互いを尊重し、改善点も感謝も具体的に伝えます。言いにくければ、人を頼れます。"
+      },
+      {
+        "title": "安全と相談",
+        "narration": "嫌がらせを受けた人に責任はありません。職場には対応する責任があります。安全を優先し、無理に対決せず、社内外の相談先を頼れます。"
+      },
+      {
+        "title": "迷ったときの実践",
+        "narration": "身近な仕事を、自分、相手、共有に分けてみます。今できる一つを選ぶ。迷うことやつらいことは、分けずに相談して構いません。"
+      }
+    ]
   },
   {
     "no": 3,
