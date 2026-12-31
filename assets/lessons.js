@@ -296,12 +296,66 @@ const LESSONS = [
       {
         "label": "WHO：ストレスの実践ガイド（自分に優しく）",
         "url": "https://www.who.int/publications/i/item/9789240003927"
+      },
+      {
+        "label": "APA心理学辞典：自己受容",
+        "url": "https://dictionary.apa.org/self-acceptance"
+      },
+      {
+        "label": "Neff（2003）：Self-Compassion（理論論文）",
+        "url": "https://self-compassion.org/wp-content/uploads/publications/SCtheoryarticle.pdf"
+      },
+      {
+        "label": "Breines & Chen（2012）：改善への動機（原著抄録）",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/22645164/"
+      },
+      {
+        "label": "厚生労働省：まもろうよ こころ",
+        "url": "https://www.mhlw.go.jp/mamorouyokokoro/"
+      },
+      {
+        "label": "厚生労働省：総合労働相談コーナー",
+        "url": "https://www.mhlw.go.jp/general/seido/chihou/kaiketu/soudan.html"
       }
     ],
-    "video": "assets/shorts/psyche-03.mp4?v=voice26",
-    "poster": "assets/shorts/psyche-03.jpg",
-    "vtt": "assets/shorts/psyche-03.vtt?v=voice26",
-    "videoSeconds": 60
+    "video": "assets/shorts/psyche-03.mp4?v=cinematic-20261231-p03-v1",
+    "poster": "assets/shorts/psyche-03.jpg?v=cinematic-20261231-p03-v1",
+    "vtt": "assets/shorts/psyche-03.vtt?v=cinematic-20261231-p03-v1",
+    "videoSeconds": 112,
+    "shortTranscript": [
+      {
+        "title": "合計を間違えたとき",
+        "narration": "資料の合計を、一つ間違えた。ミスがあっただけで、自分までダメだと感じることはありませんか。"
+      },
+      {
+        "title": "自己受容という見方",
+        "narration": "自己受容は、得意なことも今の限界も事実として認める見方の一つです。無理に自分を好きになる必要はありません。"
+      },
+      {
+        "title": "ミスと尊重を分ける",
+        "narration": "資料の誤りと、人としての価値は別です。正しくできた部分も認め、直す箇所を確かめます。"
+      },
+      {
+        "title": "必要な確認と任意の体裁",
+        "narration": "完璧かどうか気になると、手が止まることもあります。必要な確認を先に整理します。安全や法令に関わる確認は、省略しません。"
+      },
+      {
+        "title": "訂正と共有",
+        "narration": "合計を直し、影響する人へ訂正を伝えます。必要な確認は続け、分からなければ相談します。期限に余裕があれば、休むこともできます。"
+      },
+      {
+        "title": "セルフ・コンパッション",
+        "narration": "心理学者ネフが理論化した、セルフ・コンパッション。失敗は誰にでもあります。親しい人に話すように、自分もいたわります。"
+      },
+      {
+        "title": "理不尽な扱いと相談",
+        "narration": "自己受容は、理不尽な扱いを我慢することではありません。理不尽な扱いを受けた人に責任はありません。職場や社外の窓口、専門家に相談できます。"
+      },
+      {
+        "title": "身近な実践",
+        "narration": "身近な出来事で、できたことと、次にできそうなことを一つずつ。書けそうなら、書いてみます。つらければ書かなくても構いません。"
+      }
+    ]
   },
   {
     "no": 4,
