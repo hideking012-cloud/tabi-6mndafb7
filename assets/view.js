@@ -83,7 +83,7 @@ let returning=false;async function returnToTheme(){if(returning)return;returning
 
 if(mode==='short'){
  const v=document.createElement('video');v.controls=true;v.playsInline=true;v.preload='auto';v.poster=L.poster;v.setAttribute('aria-label',L.title+'の短編動画');v.src=L.video;
- const track=document.createElement('track');track.kind='captions';track.label='日本語';track.srclang='ja';track.src=L.vtt;v.append(track);
+ if(L.vtt&&!L.captionsBurned){const track=document.createElement('track');track.kind='captions';track.label='日本語';track.srclang='ja';track.src=L.vtt;v.append(track);}
  // Direct URL access may be subject to browser autoplay policy. Keep the native
  // controls rather than presenting a second mandatory start button.
  v.autoplay=true;v.muted=false;v.volume=1;stage.append(v);

@@ -425,10 +425,46 @@ const LESSONS = [
         "url": "https://www.who.int/news-room/questions-and-answers/item/stress"
       }
     ],
-    "video": "assets/shorts/psyche-04.mp4?v=voice26",
-    "poster": "assets/shorts/psyche-04.jpg",
-    "vtt": "assets/shorts/psyche-04.vtt?v=voice26",
-    "videoSeconds": 60
+    "video": "assets/shorts/psyche-04-112s.mp4?v=t04-112s-20270102",
+    "poster": "assets/shorts/psyche-04-112s.jpg",
+    "vtt": "assets/shorts/psyche-04-112s.vtt?v=t04-112s-20270102",
+    "videoSeconds": 112,
+    "videoResolution": "HD（1280×720）",
+    "captionsBurned": true,
+    "shortTranscript": [
+      {
+        "title": "机に向かう",
+        "narration": "机に向かっても、考えごとばかり。 なかなか手が動かない日、ありませんか。"
+      },
+      {
+        "title": "今できること",
+        "narration": "人生を、今という点の連続として見る考え方があります。 過去や未来を否定せず、今できることにも目を向けます。"
+      },
+      {
+        "title": "注意を戻す",
+        "narration": "考えがそれたら、気づいて、足元や目の前に注意を戻す。 考えは消さなくて構いません。 つらい時は、やめて大丈夫です。"
+      },
+      {
+        "title": "時間を振り返る",
+        "narration": "時間を振り返り、暮らしに必要なこと、大切にしたいこと、見直せそうなことに分けます。 休息も大切な時間です。"
+      },
+      {
+        "title": "環境を整える",
+        "narration": "意志だけに頼らず、環境を整えます。 読みたい本は手元へ。 通知が気になるなら、スマホは少し離れた場所へ。"
+      },
+      {
+        "title": "一分から試す",
+        "narration": "朝、机に座ったら一分だけ本を読む。 きっかけと行動を結び付ける実行意図という考え方です。 読まない日もあって構いません。"
+      },
+      {
+        "title": "習慣・休息",
+        "narration": "繰り返すと、習慣につながる場合があります。 必要な日数は人それぞれ。 量や環境は変えられます。 休むことに、理由や成果は必要ありません。"
+      },
+      {
+        "title": "一歩の選択",
+        "narration": "今日できそうなら、行動を一つだけ決めてみませんか。 決めなくても構いません。 つらい時は、人や専門家を頼れます。"
+      }
+    ]
   },
   {
     "no": 5,

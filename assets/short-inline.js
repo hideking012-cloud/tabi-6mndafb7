@@ -36,7 +36,7 @@ function open(lesson,trigger){
   const nativeVideoOnly=!request&&typeof v.webkitEnterFullscreen==='function';
   v.playsInline=!nativeVideoOnly;
   if(!nativeVideoOnly)v.setAttribute('playsinline','');
-  if(lesson.vtt){const track=document.createElement('track');track.kind='captions';track.label='日本語';track.srclang='ja';track.src=lesson.vtt;v.append(track)}
+  if(lesson.vtt&&!lesson.captionsBurned){const track=document.createElement('track');track.kind='captions';track.label='日本語';track.srclang='ja';track.src=lesson.vtt;v.append(track)}
   v.src=lesson.video;
   const error=document.createElement('p');error.className='psy-short-error';error.hidden=true;error.setAttribute('role','status');error.textContent='動画を読み込めませんでした。戻ってもう一度開いてください。';
   bar.append(back,title,full);stage.append(v,error);shell.append(bar,stage);dialog.append(shell);document.body.append(dialog);
