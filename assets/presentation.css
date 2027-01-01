@@ -295,3 +295,34 @@ body.psy-viewer:not(.psy-theatre) .view-stage{min-height:0;}
 }
 /* Size text-track captions without covering the actual picture. */
 body.psy-viewer video::cue{font-size:clamp(12px,2.5vmin,22px);line-height:1.25;}
+
+/* Diagram-priority view: use the landscape letterbox for caption and controls,
+   instead of subtracting 40px from the entire drawing. No caption overlays. */
+@media (orientation:landscape) and (max-height:520px) and (min-aspect-ratio:21/10) {
+  body.psy-viewer.psy-theatre.psy-diagram-priority .view-bar{
+    left:auto;right:env(safe-area-inset-right,0px);
+    width:clamp(148px,21%,250px);padding:3px 4px;
+  }
+  body.psy-presentation.psy-diagram-priority>.hs-player{
+    grid-template-columns:minmax(0,1fr) clamp(148px,21%,250px)!important;
+    grid-template-rows:44px minmax(0,1fr) 40px!important;
+    gap:0 2px!important;padding:0!important;
+  }
+  body.psy-presentation.psy-diagram-priority .hs-stage{
+    grid-row:1/-1;grid-column:1;
+  }
+  body.psy-presentation.psy-diagram-priority .hs-cap{
+    grid-row:2;grid-column:2;height:100%!important;max-height:none!important;
+    padding:8px!important;font-size:13px!important;
+  }
+  body.psy-presentation.psy-diagram-priority .hs-bar{
+    grid-row:3;grid-column:2;gap:2px!important;
+  }
+  body.psy-presentation.psy-diagram-priority .psy-present-safety{
+    right:calc(clamp(148px,21%,250px) / 2 - 16px);
+  }
+  body.psy-presentation.psy-diagram-priority .hs-bar .hs-time{display:none}
+  body.psy-presentation.psy-diagram-priority.psy-chapters-open .hs-chips{
+    left:auto;width:clamp(148px,21%,250px);max-height:70vh;
+  }
+}
