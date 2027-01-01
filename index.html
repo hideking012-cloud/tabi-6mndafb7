@@ -154,6 +154,7 @@ html:has(#psycheGate[open]){overflow:hidden}
 <div class="detail-bar"><span class="detail-overline" id="detailIndex"></span><button type="button" id="detailClose" aria-label="テーマ詳細を閉じる">閉じる ×</button></div>
 <h2 id="detailTitle" tabindex="-1"></h2><p id="detailPromise"></p>
 <ul id="detailTopics" class="detail-topics" aria-label="主な内容"></ul>
+<aside id="t06ReviewNotice" hidden role="note" style="margin:0;padding:8px 12px;border-left:3px solid #bdcaa0;background:#183d34;color:#edf1d8;font-size:14px;line-height:1.6">長編・詳細は内容を見直し中です。困難や心の不調を本人の責任と決めつけるものではありません。休息や相談も選べます。つらい時は信頼できる人や専門家に相談してください。</aside>
 <div id="detailLinks" class="detail-links"></div>
 <div class="detail-nav"><button type="button" id="detailPrev">← 前のテーマ</button><button type="button" id="detailNext">次のテーマ →</button></div>
 </div></dialog>
@@ -185,6 +186,7 @@ document.getElementById('grid').innerHTML=T.map(x=>`
   <h3>${esc(x.t)}</h3>
   <p class="tag">${esc(x.s)}</p>
   <ul class="keys">${x.k.map(k=>`<li>${esc(k)}</li>`).join('')}</ul>
+  ${Number(x.no)===6?'<aside role="note" style="margin:0;padding:8px 12px;border-left:3px solid #bdcaa0;background:#183d34;color:#edf1d8;font-size:14px;line-height:1.6">長編・詳細は内容を見直し中です。困難や心の不調を本人の責任と決めつけるものではありません。休息や相談も選べます。つらい時は信頼できる人や専門家に相談してください。</aside>':''}
   <div class="acts">
    <a class="v stage-entry" href="view.html?theme=${x.no}&mode=short"><small>01 / 観る</small>▶ 短編動画</a>
    <a class="r stage-entry" href="view.html?theme=${x.no}&mode=long"><small>02 / 長編 ${x.d}</small>説明スライド</a>
@@ -248,6 +250,7 @@ function showTheme(n){
  document.getElementById('detailPromise').textContent=lesson?.promise||item.s;
  const topic=lesson?.scenes?.map(x=>x.title)||item.k;
  document.getElementById('detailTopics').innerHTML=topic.map(x=>'<li>'+esc(x)+'</li>').join('');
+ document.getElementById('t06ReviewNotice').hidden=Number(item.no)!==6;
  document.getElementById('detailLinks').innerHTML='<a href="view.html?theme='+item.no+'&mode=short"><small>01 / 観る</small>短編動画</a><a href="view.html?theme='+item.no+'&mode=long"><small>02 / 聴く・見る</small>長編説明</a><a href="view.html?theme='+item.no+'&mode=report"><small>03 / 深める</small>詳細レポート</a>';
  svg.querySelectorAll('.star').forEach(o=>o.classList.toggle('selected',Number(o.dataset.n)===item.no));
  if(!dialog.open)dialog.showModal();

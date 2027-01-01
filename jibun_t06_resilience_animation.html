@@ -52,8 +52,16 @@
 </style>
 <link rel="stylesheet" href="mandala-ui.css?v=20261230-atlas">
 <link rel="stylesheet" href="assets/presentation.css?v=20261231-landscape-v1">
-</head>
-<body class="mandala-player"><div class="psy-related" style="max-width:1100px;margin:12px auto;padding:8px 16px"><a href="lesson.html?theme=6#short">短編動画</a> ／ <a href="jibun_t06_resilience_animation.html">説明スライド（長編）</a> ／ <a href="jibun_t06_resilience_report.html">詳細レポート</a> ／ <a href="index.html#themes">テーマ一覧へ</a></div><aside class="psy-safety" role="note" style="max-width:1100px;margin:12px auto;padding:12px 16px;background:#143632;color:#f2ecd6;border:1px solid #8cb79e;border-radius:5px;line-height:1.75;font-size:15px"><b>学習上の注意</b><br>心理学の一つの見方を学ぶための教育資料です。過去の経験・環境・健康状態の影響を否定するものではなく、苦しさをあなたの選択や責任とするものでもありません。合わなければ途中でやめて構いません。診断・治療・医療の代替ではありません。つらさが強いときは信頼できる人や専門家に相談してください。 <a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" style="color:#a3e3c6">厚生労働省・相談先一覧</a></aside>
+<style id="t06-review-notice-style">
+@media (orientation:landscape) and (max-height:520px) and (max-width:1200px){
+body.psy-presentation .psy-present-safety:not([open]){width:min(165px,33vw);max-width:none}
+body.psy-presentation .psy-present-safety:not([open]) summary{width:100%;font-size:11px;min-height:32px;line-height:1.1;text-align:center}
+body.psy-presentation .psy-present-safety:not([open]) summary{font-size:0}
+body.psy-presentation .psy-present-safety:not([open]) summary::after{content:'見直し中｜休息・相談も';font:700 11px/1.3 system-ui}
+body.psy-presentation.psy-diagram-priority .psy-present-safety:not([open]){width:min(140px,18vw);right:6px;top:44px}
+}
+</style></head>
+<body class="mandala-player"><div class="psy-related" style="max-width:1100px;margin:12px auto;padding:8px 16px"><a href="lesson.html?theme=6#short">短編動画</a> ／ <a href="jibun_t06_resilience_animation.html">説明スライド（長編）</a> ／ <a href="jibun_t06_resilience_report.html">詳細レポート</a> ／ <a href="index.html#themes">テーマ一覧へ</a></div><aside class="psy-safety" role="note" style="max-width:1100px;margin:12px auto;padding:12px 16px;background:#143632;color:#f2ecd6;border:1px solid #8cb79e;border-radius:5px;line-height:1.75;font-size:15px"><b>内容を見直し中</b><br><span>内容を見直し中です。困難や心の不調を本人の責任と決めつけるものではありません。休息や相談も選べます。つらい時は信頼できる人や専門家に相談してください。</span><br><br><b>学習上の注意</b><br>心理学の一つの見方を学ぶための教育資料です。過去の経験・環境・健康状態の影響を否定するものではなく、苦しさをあなたの選択や責任とするものでもありません。合わなければ途中でやめて構いません。診断・治療・医療の代替ではありません。つらさが強いときは信頼できる人や専門家に相談してください。 <a href="https://www.mhlw.go.jp/mamorouyokokoro/" target="_blank" rel="noopener noreferrer" style="color:#a3e3c6">厚生労働省・相談先一覧</a></aside>
 <nav class="atlas-return" aria-label="心の図譜"><a href="index.html#themes">図譜へ戻る</a><span>PSYCHE / MOTION ROOM</span></nav>
 
 <section class="hs-player" id="hs-jibun_t06_resilience" aria-label="逆境に折れない心 アニメーション">
@@ -99,7 +107,7 @@
   if(present){
     document.body.classList.add('psy-presentation');
     const note=document.querySelector('body > .psy-safety');
-    if(note){const folded=document.createElement('details');folded.className='psy-present-safety';const summary=document.createElement('summary');summary.textContent='学習上の注意：診断・治療の代替ではありません';folded.append(summary);note.replaceWith(folded);folded.append(note);}
+    if(note){const folded=document.createElement('details');folded.className='psy-present-safety';const summary=document.createElement('summary');summary.textContent='見直し中：自分を責めず、休息・相談も選べます（学習上の注意）';folded.append(summary);note.replaceWith(folded);folded.append(note);}
   }
   const startOverlay = document.createElement('button');
   startOverlay.type='button';startOverlay.className='view-start';startOverlay.textContent='▶ 音声付きで再生';startOverlay.hidden=true;
